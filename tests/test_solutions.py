@@ -1301,3 +1301,34 @@ def test_target_sum():
     assert mod.find_target_sum_ways([], 0) == 1
     assert mod.find_target_sum_ways([], 5) == 0
     assert mod.find_target_sum_ways([7], 7) == 1
+
+
+def test_house_robber_ii():
+    mod = load("dynamic_programming/house_robber_ii.py")
+    assert mod.rob_circular([2, 3, 2]) == 3
+    assert mod.rob_circular([1, 2, 3, 1]) == 4
+    assert mod.rob_circular([1, 2, 3]) == 3
+    assert mod.rob_circular([2, 7, 9, 3, 1]) == 11
+    # Circle constraint bites: linear optimum 2+9+1 is not allowed here
+    assert mod.rob_circular([1, 3, 1, 3, 100]) == 103
+    # Edge cases: empty input, single house, two houses
+    assert mod.rob_circular([]) == 0
+    assert mod.rob_circular([5]) == 5
+    assert mod.rob_circular([1, 2]) == 2
+    assert mod.rob_circular([2, 1]) == 2
+
+
+def test_gas_station():
+    mod = load("arrays/gas_station.py")
+    assert mod.can_complete_circuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]) == 3
+    assert mod.can_complete_circuit([5, 1, 2, 3, 4], [4, 4, 1, 5, 1]) == 4
+    assert mod.can_complete_circuit([3, 1, 1], [1, 2, 2]) == 0
+    # No-solution cases: total gas below total cost
+    assert mod.can_complete_circuit([2, 3, 4], [3, 4, 3]) == -1
+    assert mod.can_complete_circuit([1, 1], [2, 2]) == -1
+    # Edge cases: empty input, single station, mismatched lengths
+    assert mod.can_complete_circuit([], []) == -1
+    assert mod.can_complete_circuit([1], [1]) == 0
+    assert mod.can_complete_circuit([1], [2]) == -1
+    assert mod.can_complete_circuit([2], [1]) == 0
+    assert mod.can_complete_circuit([1, 2], [1]) == -1
