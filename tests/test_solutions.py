@@ -1332,3 +1332,54 @@ def test_gas_station():
     assert mod.can_complete_circuit([1], [2]) == -1
     assert mod.can_complete_circuit([2], [1]) == 0
     assert mod.can_complete_circuit([1, 2], [1]) == -1
+
+
+def test_reorder_list():
+    mod = load("linked_list/reorder_list.py")
+    def reordered(values):
+        return mod.list_to_array(mod.reorder_list(mod.build_list(values)))
+    assert reordered([1, 2, 3, 4]) == [1, 4, 2, 3]
+    assert reordered([1, 2, 3, 4, 5]) == [1, 5, 2, 4, 3]
+    assert reordered([1, 2, 3]) == [1, 3, 2]
+    assert reordered([1, 2, 3, 4, 5, 6]) == [1, 6, 2, 5, 3, 4]
+    # The head node object is unchanged: the reorder is purely rewiring
+    head = mod.build_list([1, 2, 3, 4])
+    assert mod.reorder_list(head) is head
+    # Edge cases: empty list, single node, two nodes
+    assert mod.reorder_list(None) is None
+    assert reordered([]) == []
+    assert reordered([1]) == [1]
+    assert reordered([1, 2]) == [1, 2]
+
+
+def test_accounts_merge():
+    mod = load("graphs/accounts_merge.py")
+    assert mod.accounts_merge([
+        ["John", "johnsmith@mail.com", "john_newyork@mail.com"],
+        ["John", "johnsmith@mail.com", "john00@mail.com"],
+        ["Mary", "mary@mail.com"],
+        ["John", "johnnybravo@mail.com"],
+    ]) == [
+        ["John", "john00@mail.com", "john_newyork@mail.com", "johnsmith@mail.com"],
+        ["John", "johnnybravo@mail.com"],
+        ["Mary", "mary@mail.com"],
+    ]
+    # Transitive merge: accounts 1-2 share b@, 2-3 share c@, so all three merge
+    assert mod.accounts_merge([
+        ["Alex", "a@mail.com", "b@mail.com"],
+        ["Alex", "b@mail.com", "c@mail.com"],
+        ["Alex", "c@mail.com", "d@mail.com"],
+    ]) == [["Alex", "a@mail.com", "b@mail.com", "c@mail.com", "d@mail.com"]]
+    # Same name but no shared email: accounts stay separate
+    assert mod.accounts_merge([
+        ["Alex", "a@mail.com"],
+        ["Alex", "z@mail.com"],
+    ]) == [["Alex", "a@mail.com"], ["Alex", "z@mail.com"]]
+    # Duplicate emails inside one account collapse to a single entry
+    assert mod.accounts_merge([
+        ["Alex", "a@mail.com", "a@mail.com"],
+    ]) == [["Alex", "a@mail.com"]]
+    # Edge cases: no accounts, single account, account with no emails
+    assert mod.accounts_merge([]) == []
+    assert mod.accounts_merge([["Alex", "alex@mail.com"]]) == [["Alex", "alex@mail.com"]]
+    assert mod.accounts_merge([["Alex"]]) == [["Alex"]]
