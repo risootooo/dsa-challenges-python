@@ -1383,3 +1383,55 @@ def test_accounts_merge():
     assert mod.accounts_merge([]) == []
     assert mod.accounts_merge([["Alex", "alex@mail.com"]]) == [["Alex", "alex@mail.com"]]
     assert mod.accounts_merge([["Alex"]]) == [["Alex"]]
+
+
+def test_combination_sum_ii():
+    mod = load("backtracking/combination_sum_ii.py")
+    assert mod.combination_sum2([10, 1, 2, 7, 6, 1, 5], 8) == [
+        [1, 1, 6],
+        [1, 2, 5],
+        [1, 7],
+        [2, 6],
+    ]
+    assert mod.combination_sum2([2, 5, 2, 1, 2], 5) == [[1, 2, 2], [5]]
+    # Each candidate is used at most once, unlike Combination Sum I
+    assert mod.combination_sum2([2, 3], 6) == []
+    assert mod.combination_sum2([3], 6) == []
+    # Duplicates in the input never produce duplicate combinations
+    assert mod.combination_sum2([1, 1, 1], 2) == [[1, 1]]
+    assert mod.combination_sum2([1, 1, 1], 3) == [[1, 1, 1]]
+    assert mod.combination_sum2([1, 1, 1], 1) == [[1]]
+    # No-solution and edge cases: empty input, single element, zero target
+    assert mod.combination_sum2([2], 1) == []
+    assert mod.combination_sum2([5], 5) == [[5]]
+    assert mod.combination_sum2([], 5) == []
+    assert mod.combination_sum2([2, 3], 0) == [[]]
+
+
+def test_copy_list_with_random_pointer():
+    mod = load("linked_list/copy_list_with_random_pointer.py")
+    spec = [(7, None), (13, 0), (11, 4), (10, 2), (1, 0)]
+    original = mod.build_list(spec)
+    copied = mod.copy_random_list(original)
+    assert mod.list_to_pairs(copied) == spec
+    # A deep copy shares no node objects with the original
+    original_nodes = mod.collect_nodes(original)
+    copied_nodes = mod.collect_nodes(copied)
+    assert len(copied_nodes) == len(original_nodes)
+    assert all(c is not o for c, o in zip(copied_nodes, original_nodes))
+    # Mutating the copy leaves the original untouched
+    copied.val = 99
+    assert mod.list_to_pairs(original) == spec
+    # Self-random, backward-random and all-None random wiring
+    assert mod.list_to_pairs(mod.copy_random_list(mod.build_list([(1, 0)]))) == [(1, 0)]
+    assert mod.list_to_pairs(
+        mod.copy_random_list(mod.build_list([(1, 1), (2, 0)]))
+    ) == [(1, 1), (2, 0)]
+    assert mod.list_to_pairs(
+        mod.copy_random_list(mod.build_list([(1, None), (2, None)]))
+    ) == [(1, None), (2, None)]
+    # Edge cases: empty list, single node
+    assert mod.copy_random_list(None) is None
+    assert mod.list_to_pairs(mod.copy_random_list(mod.build_list([(5, None)]))) == [
+        (5, None)
+    ]
