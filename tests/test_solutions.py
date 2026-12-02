@@ -1435,3 +1435,41 @@ def test_copy_list_with_random_pointer():
     assert mod.list_to_pairs(mod.copy_random_list(mod.build_list([(5, None)]))) == [
         (5, None)
     ]
+
+
+def test_number_of_provinces():
+    mod = load("graphs/number_of_provinces.py")
+    assert mod.find_circle_num([[1, 1, 0], [1, 1, 0], [0, 0, 1]]) == 2
+    assert mod.find_circle_num([[1, 0, 0], [0, 1, 0], [0, 0, 1]]) == 3
+    assert mod.find_circle_num([[1, 1, 1], [1, 1, 1], [1, 1, 1]]) == 1
+    # Transitive connection merges all three cities into one province
+    assert mod.find_circle_num([[1, 1, 0], [1, 1, 1], [0, 1, 1]]) == 1
+    assert mod.find_circle_num([
+        [1, 0, 0, 1],
+        [0, 1, 1, 0],
+        [0, 1, 1, 0],
+        [1, 0, 0, 1],
+    ]) == 2
+    # Edge cases: empty input, single city, non-square matrix
+    assert mod.find_circle_num([]) == 0
+    assert mod.find_circle_num([[1]]) == 1
+    assert mod.find_circle_num([[0]]) == 1
+    assert mod.find_circle_num([[1, 1], [1]]) == 0
+
+
+def test_maximum_product_subarray():
+    mod = load("dynamic_programming/maximum_product_subarray.py")
+    assert mod.max_product([2, 3, -2, 4]) == 6
+    assert mod.max_product([-2, 0, -1]) == 0
+    # Two negatives make the whole-array product the maximum
+    assert mod.max_product([-2, 3, -4]) == 24
+    assert mod.max_product([2, -5, -2, -4, 3]) == 24
+    # A zero splits the array; the best run is on one side of it
+    assert mod.max_product([-3, 0, 4, 5]) == 20
+    assert mod.max_product([0, -3, -4]) == 12
+    # Edge cases: empty input, single element, all zeros, all negatives
+    assert mod.max_product([]) == 0
+    assert mod.max_product([5]) == 5
+    assert mod.max_product([-5]) == -5
+    assert mod.max_product([0, 0, 0]) == 0
+    assert mod.max_product([-2, -3]) == 6
