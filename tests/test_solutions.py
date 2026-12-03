@@ -1473,3 +1473,34 @@ def test_maximum_product_subarray():
     assert mod.max_product([-5]) == -5
     assert mod.max_product([0, 0, 0]) == 0
     assert mod.max_product([-2, -3]) == 6
+
+
+def test_jump_game_ii():
+    mod = load("dynamic_programming/jump_game_ii.py")
+    assert mod.jump([2, 3, 1, 1, 4]) == 2
+    assert mod.jump([2, 3, 0, 1, 4]) == 2
+    assert mod.jump([1, 1, 1, 1]) == 3
+    assert mod.jump([5, 0, 0, 0, 0]) == 1
+    # Unreachable ends return -1 rather than looping or over-counting
+    assert mod.jump([3, 2, 1, 0, 4]) == -1
+    assert mod.jump([0, 1]) == -1
+    # Edge cases: empty input, single element
+    assert mod.jump([]) == -1
+    assert mod.jump([0]) == 0
+    assert mod.jump([7]) == 0
+
+
+def test_asteroid_collision():
+    mod = load("stack/asteroid_collision.py")
+    assert mod.asteroid_collision([5, 10, -5]) == [5, 10]
+    assert mod.asteroid_collision([8, -8]) == []
+    assert mod.asteroid_collision([10, 2, -5]) == [10]
+    assert mod.asteroid_collision([1, 2, 3, -3]) == [1, 2]
+    # Moving apart or in the same direction: nothing collides
+    assert mod.asteroid_collision([-2, -1, 1, 2]) == [-2, -1, 1, 2]
+    assert mod.asteroid_collision([1, 2, 3]) == [1, 2, 3]
+    assert mod.asteroid_collision([-3, -2, -1]) == [-3, -2, -1]
+    # Edge cases: empty input, single asteroid
+    assert mod.asteroid_collision([]) == []
+    assert mod.asteroid_collision([5]) == [5]
+    assert mod.asteroid_collision([-5]) == [-5]
