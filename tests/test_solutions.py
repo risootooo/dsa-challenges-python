@@ -1504,3 +1504,51 @@ def test_asteroid_collision():
     assert mod.asteroid_collision([]) == []
     assert mod.asteroid_collision([5]) == [5]
     assert mod.asteroid_collision([-5]) == [-5]
+
+
+def test_balanced_binary_tree():
+    mod = load("trees/balanced_binary_tree.py")
+    balanced = mod.TreeNode(3, mod.TreeNode(9), mod.TreeNode(20, mod.TreeNode(15), mod.TreeNode(7)))
+    assert mod.is_balanced(balanced) is True
+    unbalanced = mod.TreeNode(
+        1,
+        mod.TreeNode(2, mod.TreeNode(3, mod.TreeNode(4), mod.TreeNode(4)), mod.TreeNode(3)),
+        mod.TreeNode(2),
+    )
+    assert mod.is_balanced(unbalanced) is False
+    # Imbalance deep in a subtree is caught even when the root looks fine
+    deep = mod.TreeNode(1, mod.TreeNode(2, mod.TreeNode(3, mod.TreeNode(4))), mod.TreeNode(2))
+    assert mod.is_balanced(deep) is False
+    perfect = mod.TreeNode(1, mod.TreeNode(2, mod.TreeNode(4), mod.TreeNode(5)), mod.TreeNode(3, mod.TreeNode(6), mod.TreeNode(7)))
+    assert mod.is_balanced(perfect) is True
+    # Edge cases: empty tree, single node, straight chain
+    assert mod.is_balanced(None) is True
+    assert mod.is_balanced(mod.TreeNode(1)) is True
+    assert mod.is_balanced(mod.TreeNode(1, mod.TreeNode(2, mod.TreeNode(3)))) is False
+
+
+def test_kth_largest_element_in_a_stream():
+    mod = load("design/kth_largest_element_in_a_stream.py")
+    stream = mod.KthLargest(3, [4, 5, 8, 2])
+    assert stream.add(3) == 4
+    assert stream.add(5) == 5
+    assert stream.add(10) == 5
+    assert stream.add(9) == 8
+    assert stream.add(4) == 8
+    # k = 1 is the running maximum; duplicates count individually
+    top = mod.KthLargest(1, [7])
+    assert top.add(3) == 7
+    assert top.add(9) == 9
+    dup = mod.KthLargest(2, [5, 5])
+    assert dup.add(5) == 5
+    assert dup.add(1) == 5
+    # Edge cases: empty initial stream, single element, negatives, bad k
+    empty = mod.KthLargest(2, [])
+    assert empty.add(-5) == -5
+    assert empty.add(-1) == -5
+    assert empty.add(0) == -1
+    assert mod.KthLargest(1, []).add(42) == 42
+    import pytest
+
+    with pytest.raises(ValueError):
+        mod.KthLargest(0, [1, 2])
