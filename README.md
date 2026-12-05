@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-112%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-112-orange.svg)
+![Tests](https://img.shields.io/badge/tests-114%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-114-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **112 data structures and algorithms
+A practice and portfolio repository of **114 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 112
+complexity, plus a `__main__` self-check. A pytest suite covers all 114
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -163,6 +163,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 110 | Asteroid Collision | Stack | Medium | O(n) | O(n) |
 | 111 | Balanced Binary Tree | Trees | Easy | O(n) | O(h) |
 | 112 | Kth Largest Element in a Stream | Design | Medium | O(log k) per add | O(k) |
+| 113 | Remove Nth Node From End of List | Linked List | Medium | O(n) | O(1) |
+| 114 | Interleaving String | Advanced DP | Medium | O(m·n) | O(n) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -178,7 +180,7 @@ dsa-challenges-python/
 ├── sliding_window/       # longest/minimum window, monotonic-deque maximum, character replacement (feasible-window check), permutation in string (fixed-window counts)
 ├── binary_search/        # classic, rotated array, 2D matrix, binary search on the answer (Koko), minimum in rotated array, peak element (binary search on the slope)
 ├── stack/                # parentheses, monotonic stack, largest rectangle in histogram, reverse polish notation (operand stack), asteroid collision (survivor stack)
-├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy) (with ListNode helpers)
+├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy), remove nth from end (gap two pointers) (with ListNode helpers)
 ├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel)
 ├── graphs/               # island counting, flood fill (grid DFS), rotting oranges (BFS), pacific-atlantic, word ladder (wildcard-pattern BFS), surrounded regions (border DFS), accounts merge (union-find over shared emails), number of provinces (connected components DFS)
 ├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap)
@@ -186,14 +188,14 @@ dsa-challenges-python/
 ├── design/               # LRU cache (hash map + doubly linked list), min stack, time-based key-value store, kth largest in a stream (bounded min-heap)
 ├── tries/                # trie implementation, word search II, word dictionary (wildcard '.' search)
 ├── advanced_graphs/      # Dijkstra, Bellman-Ford, Kahn topo sort, union-find
-├── advanced_dp/          # LIS O(n log n), edit distance, knapsack, word break, partition equal subset sum (subset-sum DP)
+├── advanced_dp/          # LIS O(n log n), edit distance, knapsack, word break, partition equal subset sum (subset-sum DP), interleaving string (rolling-row DP)
 ├── intervals/            # merge intervals (sort + sweep), insert interval (three-phase sweep), meeting rooms (adjacent overlap check), non-overlapping intervals (greedy by earliest end), meeting rooms II (min-heap of end times)
 ├── backtracking/         # combination sum (DFS with pruning), combination sum II (same-level duplicate skip), permutations (used-flag DFS), word search (grid DFS), subsets (start-index DFS), generate parentheses (open/close-count DFS), N-Queens (attack-set pruning), letter combinations (keypad DFS)
 ├── docs/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–112 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–114 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 

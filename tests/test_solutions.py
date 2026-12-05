@@ -1552,3 +1552,38 @@ def test_kth_largest_element_in_a_stream():
 
     with pytest.raises(ValueError):
         mod.KthLargest(0, [1, 2])
+
+
+def test_remove_nth_node_from_end():
+    mod = load("linked_list/remove_nth_node_from_end.py")
+    assert mod.list_to_array(mod.remove_nth_from_end(mod.build_list([1, 2, 3, 4, 5]), 2)) == [1, 2, 3, 5]
+    assert mod.list_to_array(mod.remove_nth_from_end(mod.build_list([1, 2, 3, 4, 5]), 5)) == [2, 3, 4, 5]
+    assert mod.list_to_array(mod.remove_nth_from_end(mod.build_list([1, 2]), 1)) == [1]
+    # Edge cases: single node removed, empty/invalid n raises
+    assert mod.list_to_array(mod.remove_nth_from_end(mod.build_list([1]), 1)) == []
+    import pytest
+
+    with pytest.raises(ValueError):
+        mod.remove_nth_from_end(None, 1)
+    with pytest.raises(ValueError):
+        mod.remove_nth_from_end(mod.build_list([1, 2]), 3)
+    with pytest.raises(ValueError):
+        mod.remove_nth_from_end(mod.build_list([1, 2]), 0)
+
+
+def test_interleaving_string():
+    mod = load("advanced_dp/interleaving_string.py")
+    assert mod.is_interleave("aabcc", "dbbca", "aadbbcbcac") is True
+    assert mod.is_interleave("aabcc", "dbbca", "aadbbbaccc") is False
+    assert mod.is_interleave("abc", "def", "adbcef") is True
+    assert mod.is_interleave("abc", "def", "abdecf") is True
+    # Order inside a source cannot be reversed by interleaving
+    assert mod.is_interleave("ab", "cd", "acbd") is True
+    assert mod.is_interleave("ab", "cd", "bacd") is False
+    # Edge cases: empty strings, one empty source, length mismatch
+    assert mod.is_interleave("", "", "") is True
+    assert mod.is_interleave("", "b", "b") is True
+    assert mod.is_interleave("a", "", "a") is True
+    assert mod.is_interleave("a", "", "b") is False
+    assert mod.is_interleave("a", "b", "abc") is False
+    assert mod.is_interleave("", "", "a") is False
