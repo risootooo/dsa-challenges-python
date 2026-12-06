@@ -1587,3 +1587,34 @@ def test_interleaving_string():
     assert mod.is_interleave("a", "", "b") is False
     assert mod.is_interleave("a", "b", "abc") is False
     assert mod.is_interleave("", "", "a") is False
+
+
+def test_matrix_01():
+    mod = load("graphs/matrix_01.py")
+    assert mod.update_matrix([[0, 0, 0], [0, 1, 0], [1, 1, 1]]) == [[0, 0, 0], [0, 1, 0], [1, 2, 1]]
+    assert mod.update_matrix([[0, 0, 0], [0, 1, 0], [0, 0, 0]]) == [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+    assert mod.update_matrix([[0, 1], [1, 1]]) == [[0, 1], [1, 2]]
+    # The input matrix is never mutated
+    src = [[0, 1], [1, 1]]
+    mod.update_matrix(src)
+    assert src == [[0, 1], [1, 1]]
+    # Edge cases: empty input, single cell, no zero anywhere (unreachable)
+    assert mod.update_matrix([]) == []
+    assert mod.update_matrix([[0]]) == [[0]]
+    assert mod.update_matrix([[1]]) == [[-1]]
+    assert mod.update_matrix([[1, 1], [1, 1]]) == [[-1, -1], [-1, -1]]
+
+
+def test_partition_labels():
+    mod = load("strings/partition_labels.py")
+    assert mod.partition_labels("ababcbacadefegdehijhklij") == [9, 7, 8]
+    assert mod.partition_labels("eccbbbbdec") == [10]
+    # All-distinct letters split fully; one repeated letter never splits
+    assert mod.partition_labels("abc") == [1, 1, 1]
+    assert mod.partition_labels("aaaa") == [4]
+    assert mod.partition_labels("abac") == [3, 1]
+    # Sizes always sum back to the string length
+    assert sum(mod.partition_labels("qiejxqfnqceocmy")) == len("qiejxqfnqceocmy")
+    # Edge cases: empty string, single character
+    assert mod.partition_labels("") == []
+    assert mod.partition_labels("a") == [1]
