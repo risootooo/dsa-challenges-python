@@ -1618,3 +1618,37 @@ def test_partition_labels():
     # Edge cases: empty string, single character
     assert mod.partition_labels("") == []
     assert mod.partition_labels("a") == [1]
+
+
+def test_find_all_anagrams_in_a_string():
+    mod = load("sliding_window/find_all_anagrams_in_a_string.py")
+    assert mod.find_anagrams("cbaebabacd", "abc") == [0, 6]
+    assert mod.find_anagrams("abab", "ab") == [0, 1, 2]
+    assert mod.find_anagrams("baa", "aa") == [1]
+    assert mod.find_anagrams("abc", "def") == []
+    # Repeated characters must match with multiplicity, not just presence
+    assert mod.find_anagrams("aaba", "aa") == [0]
+    assert mod.find_anagrams("aaaa", "aa") == [0, 1, 2]
+    # Edge cases: empty strings, single character, pattern longer than text
+    assert mod.find_anagrams("", "a") == []
+    assert mod.find_anagrams("abc", "") == []
+    assert mod.find_anagrams("", "") == []
+    assert mod.find_anagrams("a", "a") == [0]
+    assert mod.find_anagrams("a", "b") == []
+    assert mod.find_anagrams("ab", "abc") == []
+
+
+def test_longest_palindromic_subsequence():
+    mod = load("dynamic_programming/longest_palindromic_subsequence.py")
+    assert mod.longest_palindromic_subseq("bbbab") == 4
+    assert mod.longest_palindromic_subseq("cbbd") == 2
+    assert mod.longest_palindromic_subseq("abc") == 1
+    assert mod.longest_palindromic_subseq("racecar") == 7
+    assert mod.longest_palindromic_subseq("agbdba") == 5
+    assert mod.longest_palindromic_subseq("character") == 5
+    # Edge cases: empty string, single character, all same / no repeats
+    assert mod.longest_palindromic_subseq("") == 0
+    assert mod.longest_palindromic_subseq("a") == 1
+    assert mod.longest_palindromic_subseq("aa") == 2
+    assert mod.longest_palindromic_subseq("ab") == 1
+    assert mod.longest_palindromic_subseq("aaaa") == 4
