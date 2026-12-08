@@ -1652,3 +1652,31 @@ def test_longest_palindromic_subsequence():
     assert mod.longest_palindromic_subseq("aa") == 2
     assert mod.longest_palindromic_subseq("ab") == 1
     assert mod.longest_palindromic_subseq("aaaa") == 4
+
+
+def test_last_stone_weight():
+    mod = load("heap/last_stone_weight.py")
+    assert mod.last_stone_weight([2, 7, 4, 1, 8, 1]) == 1
+    assert mod.last_stone_weight([1]) == 1
+    assert mod.last_stone_weight([2, 2]) == 0
+    assert mod.last_stone_weight([9, 3, 2, 10]) == 0
+    assert mod.last_stone_weight([31, 26, 33, 21, 40]) == 9
+    # Edge cases: empty input, single stone, all equal stones
+    assert mod.last_stone_weight([]) == 0
+    assert mod.last_stone_weight([7]) == 7
+    assert mod.last_stone_weight([5, 5, 5, 5]) == 0
+
+
+def test_decode_string():
+    mod = load("stack/decode_string.py")
+    assert mod.decode_string("3[a]2[bc]") == "aaabcbc"
+    assert mod.decode_string("3[a2[c]]") == "accaccacc"
+    assert mod.decode_string("2[abc]3[cd]ef") == "abcabccdcdcdef"
+    assert mod.decode_string("abc3[cd]xyz") == "abccdcdcdxyz"
+    assert mod.decode_string("10[a]") == "a" * 10
+    assert mod.decode_string("2[2[b]c]") == "bbcbbc"
+    # Edge cases: empty input, no encoding, single character
+    assert mod.decode_string("") == ""
+    assert mod.decode_string("abc") == "abc"
+    assert mod.decode_string("a") == "a"
+    assert mod.decode_string("1[x]") == "x"
