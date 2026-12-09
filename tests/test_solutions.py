@@ -1680,3 +1680,35 @@ def test_decode_string():
     assert mod.decode_string("abc") == "abc"
     assert mod.decode_string("a") == "a"
     assert mod.decode_string("1[x]") == "x"
+
+
+def test_search_a_2d_matrix_ii():
+    mod = load("binary_search/search_a_2d_matrix_ii.py")
+    grid = [[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]]
+    assert mod.search_matrix_ii(grid, 5) is True
+    assert mod.search_matrix_ii(grid, 20) is False
+    assert mod.search_matrix_ii(grid, 1) is True
+    assert mod.search_matrix_ii(grid, 30) is True
+    assert mod.search_matrix_ii(grid, 0) is False
+    assert mod.search_matrix_ii(grid, 31) is False
+    # Edge cases: empty matrix, empty row, single cell, single row/column, no-solution
+    assert mod.search_matrix_ii([], 1) is False
+    assert mod.search_matrix_ii([[]], 1) is False
+    assert mod.search_matrix_ii([[1]], 1) is True
+    assert mod.search_matrix_ii([[1]], 2) is False
+    assert mod.search_matrix_ii([[1, 3, 5]], 3) is True
+    assert mod.search_matrix_ii([[1], [3], [5]], 4) is False
+
+
+def test_car_fleet():
+    mod = load("stack/car_fleet.py")
+    assert mod.car_fleet(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]) == 3
+    assert mod.car_fleet(10, [3], [3]) == 1
+    assert mod.car_fleet(100, [0, 2, 4], [4, 2, 1]) == 1
+    assert mod.car_fleet(10, [0, 5], [1, 1]) == 2
+    assert mod.car_fleet(10, [0, 5], [2, 1]) == 1
+    # Edge cases: no cars, single car, identical cars
+    assert mod.car_fleet(12, [], []) == 0
+    assert mod.car_fleet(12, [11], [1]) == 1
+    assert mod.car_fleet(12, [0, 0], [1, 1]) == 1
+    assert mod.car_fleet(12, [0, 6], [1, 2]) == 2
