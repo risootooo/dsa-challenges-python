@@ -1712,3 +1712,36 @@ def test_car_fleet():
     assert mod.car_fleet(12, [11], [1]) == 1
     assert mod.car_fleet(12, [0, 0], [1, 1]) == 1
     assert mod.car_fleet(12, [0, 6], [1, 2]) == 2
+
+
+def test_graph_valid_tree():
+    mod = load("graphs/graph_valid_tree.py")
+    assert mod.valid_tree(5, [[0, 1], [0, 2], [0, 3], [1, 4]]) is True
+    assert mod.valid_tree(5, [[0, 1], [1, 2], [2, 3], [1, 3], [1, 4]]) is False
+    assert mod.valid_tree(5, [[0, 1], [1, 2], [2, 0], [3, 4]]) is False
+    assert mod.valid_tree(4, [[0, 1], [2, 3], [1, 2]]) is True
+    # Edge cases: single node, empty graph, wrong edge counts, self-loop, no-solution
+    assert mod.valid_tree(1, []) is True
+    assert mod.valid_tree(0, []) is False
+    assert mod.valid_tree(2, [[0, 1]]) is True
+    assert mod.valid_tree(2, []) is False
+    assert mod.valid_tree(3, [[0, 1], [1, 2], [0, 2]]) is False
+    assert mod.valid_tree(2, [[0, 0]]) is False
+    assert mod.valid_tree(3, [[0, 1], [1, 5]]) is False
+
+
+def test_count_good_nodes_in_binary_tree():
+    mod = load("trees/count_good_nodes_in_binary_tree.py")
+    tree = mod.TreeNode(3, mod.TreeNode(1, mod.TreeNode(3)), mod.TreeNode(4, mod.TreeNode(1), mod.TreeNode(5)))
+    assert mod.good_nodes(tree) == 4
+    tree2 = mod.TreeNode(3, mod.TreeNode(3, mod.TreeNode(4), mod.TreeNode(2)))
+    assert mod.good_nodes(tree2) == 3
+    assert mod.good_nodes(mod.build_tree([3, 1, 4, 3, None, 1, 5])) == 4
+    # Strictly decreasing path: only the root is good; equal values are good
+    assert mod.good_nodes(mod.TreeNode(5, mod.TreeNode(4, mod.TreeNode(3)))) == 1
+    assert mod.good_nodes(mod.TreeNode(2, mod.TreeNode(2), mod.TreeNode(2))) == 3
+    assert mod.good_nodes(mod.TreeNode(-1, mod.TreeNode(-2), mod.TreeNode(0))) == 2
+    # Edge cases: empty tree, single node
+    assert mod.good_nodes(None) == 0
+    assert mod.good_nodes(mod.TreeNode(1)) == 1
+    assert mod.good_nodes(mod.build_tree([])) == 0
