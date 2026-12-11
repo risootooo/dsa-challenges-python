@@ -1745,3 +1745,47 @@ def test_count_good_nodes_in_binary_tree():
     assert mod.good_nodes(None) == 0
     assert mod.good_nodes(mod.TreeNode(1)) == 1
     assert mod.good_nodes(mod.build_tree([])) == 0
+
+
+def test_palindrome_partitioning():
+    mod = load("backtracking/palindrome_partitioning.py")
+    assert mod.partition("aab") == [["a", "a", "b"], ["aa", "b"]]
+    assert mod.partition("a") == [["a"]]
+    assert mod.partition("abba") == [["a", "b", "b", "a"], ["a", "bb", "a"], ["abba"]]
+    assert mod.partition("aaa") == [["a", "a", "a"], ["a", "aa"], ["aa", "a"], ["aaa"]]
+    assert mod.partition("racecar") == [
+        ["r", "a", "c", "e", "c", "a", "r"],
+        ["r", "a", "cec", "a", "r"],
+        ["r", "aceca", "r"],
+        ["racecar"],
+    ]
+    # No multi-character palindrome: only the all-singletons partition
+    assert mod.partition("abc") == [["a", "b", "c"]]
+    # Edge cases: empty string, single character, repeated characters
+    assert mod.partition("") == [[]]
+    assert mod.partition("x") == [["x"]]
+    assert len(mod.partition("aaaa")) == 8
+
+
+def test_median_of_two_sorted_arrays():
+    mod = load("binary_search/median_of_two_sorted_arrays.py")
+    assert mod.find_median_sorted_arrays([1, 3], [2]) == 2.0
+    assert mod.find_median_sorted_arrays([1, 2], [3, 4]) == 2.5
+    assert mod.find_median_sorted_arrays([1, 2, 3, 4, 5], [6, 7, 8, 9, 10]) == 5.5
+    assert mod.find_median_sorted_arrays([1, 3, 5], [2, 4, 6]) == 3.5
+    assert mod.find_median_sorted_arrays([-5, -1], [0, 10]) == -0.5
+    assert mod.find_median_sorted_arrays([1, 1, 1], [1, 1]) == 1.0
+    assert mod.find_median_sorted_arrays([0, 0], [0, 0]) == 0.0
+    # Longer array second: search must run over the shorter one either way
+    assert mod.find_median_sorted_arrays([2], [1, 3, 4, 5]) == 3.0
+    # Edge cases: empty side, single elements, no-solution (both empty)
+    assert mod.find_median_sorted_arrays([], [1]) == 1.0
+    assert mod.find_median_sorted_arrays([2], []) == 2.0
+    assert mod.find_median_sorted_arrays([], [2, 3]) == 2.5
+    assert mod.find_median_sorted_arrays([7], [7]) == 7.0
+    try:
+        mod.find_median_sorted_arrays([], [])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for two empty arrays")
