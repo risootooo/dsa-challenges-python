@@ -1789,3 +1789,57 @@ def test_median_of_two_sorted_arrays():
         pass
     else:
         raise AssertionError("expected ValueError for two empty arrays")
+
+
+def test_minimum_height_trees():
+    mod = load("graphs/minimum_height_trees.py")
+    assert mod.find_min_height_trees(4, [[1, 0], [1, 2], [1, 3]]) == [1]
+    assert mod.find_min_height_trees(6, [[3, 0], [3, 1], [3, 2], [3, 4], [5, 4]]) == [3, 4]
+    assert mod.find_min_height_trees(5, [[0, 1], [1, 2], [2, 3], [3, 4]]) == [2]
+    assert mod.find_min_height_trees(4, [[0, 1], [1, 2], [2, 3]]) == [1, 2]
+    assert mod.find_min_height_trees(2, [[0, 1]]) == [0, 1]
+    # Edge cases: empty tree, single node
+    assert mod.find_min_height_trees(0, []) == []
+    assert mod.find_min_height_trees(1, []) == [0]
+    # No-solution inputs: not a tree
+    for bad_n, bad_edges in [
+        (3, [[0, 1]]),
+        (3, [[0, 1], [1, 2], [2, 0]]),
+        (4, [[0, 1], [1, 2], [2, 0]]),
+        (2, [[0, 2]]),
+        (2, [[0, 0]]),
+    ]:
+        try:
+            mod.find_min_height_trees(bad_n, bad_edges)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"expected ValueError for {bad_n}, {bad_edges}")
+
+
+def test_kth_smallest_element_in_a_sorted_matrix():
+    mod = load("heap/kth_smallest_element_in_a_sorted_matrix.py")
+    matrix = [[1, 5, 9], [10, 11, 13], [12, 13, 15]]
+    assert mod.kth_smallest(matrix, 8) == 13
+    assert mod.kth_smallest(matrix, 1) == 1
+    assert mod.kth_smallest(matrix, 9) == 15
+    assert mod.kth_smallest([[-5]], 1) == -5
+    # Duplicates count with multiplicity; negatives; single row/column
+    assert mod.kth_smallest([[1, 2], [1, 3]], 2) == 1
+    assert mod.kth_smallest([[1, 2], [1, 3]], 3) == 2
+    assert mod.kth_smallest([[-10, -3, 0], [-5, 2, 4], [-1, 3, 9]], 5) == 0
+    assert mod.kth_smallest([[2, 4, 6, 8]], 3) == 6
+    assert mod.kth_smallest([[2], [4], [6]], 2) == 4
+    # Every rank matches the fully sorted order; input not mutated
+    flat = sorted(value for row in matrix for value in row)
+    for rank, expected in enumerate(flat, start=1):
+        assert mod.kth_smallest(matrix, rank) == expected
+    assert matrix == [[1, 5, 9], [10, 11, 13], [12, 13, 15]]
+    # Edge cases: empty matrix, empty row, k out of range (no-solution)
+    for bad_matrix, bad_k in [([], 1), ([[]], 1), (matrix, 0), (matrix, 10)]:
+        try:
+            mod.kth_smallest(bad_matrix, bad_k)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"expected ValueError for {bad_matrix}, k={bad_k}")
