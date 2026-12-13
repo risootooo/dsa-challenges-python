@@ -1843,3 +1843,47 @@ def test_kth_smallest_element_in_a_sorted_matrix():
             pass
         else:
             raise AssertionError(f"expected ValueError for {bad_matrix}, k={bad_k}")
+
+
+def test_sort_colors():
+    mod = load("two_pointers/sort_colors.py")
+    assert mod.sort_colors([2, 0, 2, 1, 1, 0]) == [0, 0, 1, 1, 2, 2]
+    assert mod.sort_colors([2, 0, 1]) == [0, 1, 2]
+    assert mod.sort_colors([1, 1, 1]) == [1, 1, 1]
+    assert mod.sort_colors([2, 2, 0, 0]) == [0, 0, 2, 2]
+    # Edge cases: empty array, single elements
+    assert mod.sort_colors([]) == []
+    assert mod.sort_colors([0]) == [0]
+    assert mod.sort_colors([2]) == [2]
+    # In place: the same list object is sorted
+    data = [1, 2, 0]
+    assert mod.sort_colors(data) is data and data == [0, 1, 2]
+    # No-solution input: a value outside {0, 1, 2}
+    try:
+        mod.sort_colors([0, 3, 1])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for value 3")
+
+
+def test_combination_sum_iv():
+    mod = load("dynamic_programming/combination_sum_iv.py")
+    assert mod.combination_sum4([1, 2, 3], 4) == 7
+    assert mod.combination_sum4([9], 3) == 0
+    assert mod.combination_sum4([1, 2], 3) == 3
+    assert mod.combination_sum4([2], 4) == 1
+    # Edge cases: empty nums, zero target (the empty sequence)
+    assert mod.combination_sum4([], 5) == 0
+    assert mod.combination_sum4([1, 2, 3], 0) == 1
+    assert mod.combination_sum4([], 0) == 1
+    # No-solution inputs: negative target, non-positive values
+    for bad_nums, bad_target in [([1], -1), ([0, 1], 3), ([-2], 4)]:
+        try:
+            mod.combination_sum4(bad_nums, bad_target)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(
+                f"expected ValueError for {bad_nums}, target={bad_target}"
+            )
