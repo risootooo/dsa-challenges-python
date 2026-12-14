@@ -1887,3 +1887,62 @@ def test_combination_sum_iv():
             raise AssertionError(
                 f"expected ValueError for {bad_nums}, target={bad_target}"
             )
+
+
+def test_alien_dictionary():
+    mod = load("graphs/alien_dictionary.py")
+    assert mod.alien_order(["wrt", "wrf", "er", "ett", "rftt"]) == "wertf"
+    assert mod.alien_order(["z", "x"]) == "zx"
+    assert mod.alien_order(["a", "b", "c"]) == "abc"
+    assert mod.alien_order(["ab", "abc"]) == "abc"
+    # Constraints b<d<a<c force a single order here
+    assert mod.alien_order(["baa", "abcd", "abca", "cab", "cad"]) == "bdac"
+    # Edge cases: empty list, single word, repeated letters, empty word
+    assert mod.alien_order([]) == ""
+    assert mod.alien_order(["abc"]) == "abc"
+    assert mod.alien_order(["aab"]) == "ab"
+    assert mod.alien_order(["", "a"]) == "a"
+    # No-solution inputs: cycle, longer word before its own prefix
+    assert mod.alien_order(["z", "x", "z"]) == ""
+    assert mod.alien_order(["abc", "ab"]) == ""
+    assert mod.alien_order(["a", ""]) == ""
+
+
+def test_lfu_cache():
+    mod = load("design/lfu_cache.py")
+    cache = mod.LFUCache(2)
+    cache.put(1, 1)
+    cache.put(2, 2)
+    assert cache.get(1) == 1
+    cache.put(3, 3)  # evicts 2 (least frequently used)
+    assert cache.get(2) == -1
+    assert cache.get(3) == 3
+    cache.put(4, 4)  # evicts 1 (tied frequency, least recent)
+    assert cache.get(1) == -1
+    assert cache.get(3) == 3
+    assert cache.get(4) == 4
+    # Updating an existing key counts as a use and spares it eviction
+    cache.put(3, 30)
+    cache.put(5, 5)  # evicts 4, now the least frequently used
+    assert cache.get(4) == -1
+    assert cache.get(3) == 30
+    assert cache.get(5) == 5
+    # Edge cases: zero capacity stores nothing; capacity one; absent key
+    empty = mod.LFUCache(0)
+    empty.put(1, 1)
+    assert empty.get(1) == -1
+    single = mod.LFUCache(1)
+    assert single.get(9) == -1
+    single.put(1, 10)
+    single.put(1, 20)
+    assert single.get(1) == 20
+    single.put(2, 30)
+    assert single.get(1) == -1
+    assert single.get(2) == 30
+    # No-solution input: negative capacity
+    try:
+        mod.LFUCache(-1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for capacity -1")
