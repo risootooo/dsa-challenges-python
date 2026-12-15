@@ -1946,3 +1946,47 @@ def test_lfu_cache():
         pass
     else:
         raise AssertionError("expected ValueError for capacity -1")
+
+
+def test_swim_in_rising_water():
+    mod = load("advanced_graphs/swim_in_rising_water.py")
+    assert mod.swim_in_water([[0, 2], [1, 3]]) == 3
+    assert mod.swim_in_water(
+        [
+            [0, 1, 2, 3, 4],
+            [24, 23, 22, 21, 5],
+            [12, 13, 14, 15, 16],
+            [11, 17, 18, 19, 20],
+            [10, 9, 8, 7, 6],
+        ]
+    ) == 16
+    assert mod.swim_in_water([[5, 1], [1, 1]]) == 5
+    assert mod.swim_in_water([[0, 9, 9], [1, 9, 9], [2, 3, 4]]) == 4
+    assert mod.swim_in_water([[7]]) == 7
+    assert mod.swim_in_water([[0]]) == 0
+    for bad in ([], [[1, 2]], [[1], [2, 3]]):
+        try:
+            mod.swim_in_water(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"expected ValueError for {bad}")
+
+
+def test_longest_increasing_path_in_a_matrix():
+    mod = load("dynamic_programming/longest_increasing_path_in_a_matrix.py")
+    assert mod.longest_increasing_path([[9, 9, 4], [6, 6, 8], [2, 1, 1]]) == 4
+    assert mod.longest_increasing_path([[3, 4, 5], [3, 2, 6], [2, 2, 1]]) == 4
+    assert mod.longest_increasing_path([[1, 1], [1, 1]]) == 1
+    assert mod.longest_increasing_path([[1, 2, 3], [6, 5, 4], [7, 8, 9]]) == 9
+    assert mod.longest_increasing_path([[1, 2, 4, 3]]) == 3
+    assert mod.longest_increasing_path([[4], [3], [2], [1]]) == 4
+    assert mod.longest_increasing_path([]) == 0
+    assert mod.longest_increasing_path([[]]) == 0
+    assert mod.longest_increasing_path([[1]]) == 1
+    try:
+        mod.longest_increasing_path([[1, 2], [3]])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for ragged matrix")

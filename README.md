@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-132%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-132-orange.svg)
+![Tests](https://img.shields.io/badge/tests-134%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-134-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **132 data structures and algorithms
+A practice and portfolio repository of **134 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 132
+complexity, plus a `__main__` self-check. A pytest suite covers all 134
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–132)
+## Problems — Advanced (31–134)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -183,6 +183,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 130 | Combination Sum IV | Dynamic Programming | Medium | O(target·n) | O(target) |
 | 131 | Alien Dictionary | Graphs | Hard | O(total chars) | O(total chars) |
 | 132 | LFU Cache | Design | Hard | O(1) get/put | O(capacity) |
+| 133 | Swim in Rising Water | Advanced Graphs | Hard | O(n² log n) | O(n²) |
+| 134 | Longest Increasing Path in a Matrix | Dynamic Programming | Hard | O(m·n) | O(m·n) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -202,10 +204,10 @@ dsa-challenges-python/
 ├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel), count good nodes (root-path maximum DFS)
 ├── graphs/               # island counting, flood fill (grid DFS), rotting oranges (BFS), pacific-atlantic, word ladder (wildcard-pattern BFS), surrounded regions (border DFS), accounts merge (union-find over shared emails), number of provinces (connected components DFS), 01 matrix (multi-source BFS), graph valid tree (union-find cycle check), minimum height trees (leaf peeling to the centre), alien dictionary (adjacent-pair precedence + Kahn topological sort)
 ├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap), last stone weight (negated max-heap smashing), kth smallest in a sorted matrix (row-merge min-heap)
-├── dynamic_programming/  # stairs, coin change, house robber, house robber II (circular: two linear passes), LCS, decode ways, unique paths (grid DP), palindromic substrings (expand around centre), jump game (greedy furthest-reach), jump game II (greedy level expansion), target sum (reachable-sums DP), maximum product subarray (max/min running product), longest palindromic subsequence (interval DP, rolling rows), combination sum IV (order-sensitive sequence counting)
+├── dynamic_programming/  # stairs, coin change, house robber, house robber II (circular: two linear passes), LCS, decode ways, unique paths (grid DP), palindromic substrings (expand around centre), jump game (greedy furthest-reach), jump game II (greedy level expansion), target sum (reachable-sums DP), maximum product subarray (max/min running product), longest palindromic subsequence (interval DP, rolling rows), combination sum IV (order-sensitive sequence counting), longest increasing path in a matrix (memoised DFS on the increasing-value DAG)
 ├── design/               # LRU cache (hash map + doubly linked list), min stack, time-based key-value store, kth largest in a stream (bounded min-heap), LFU cache (frequency buckets + min-frequency pointer)
 ├── tries/                # trie implementation, word search II, word dictionary (wildcard '.' search)
-├── advanced_graphs/      # Dijkstra, Bellman-Ford, Kahn topo sort, union-find
+├── advanced_graphs/      # Dijkstra, Bellman-Ford, Kahn topo sort, union-find, swim in rising water (minimax Dijkstra)
 ├── advanced_dp/          # LIS O(n log n), edit distance, knapsack, word break, partition equal subset sum (subset-sum DP), interleaving string (rolling-row DP)
 ├── intervals/            # merge intervals (sort + sweep), insert interval (three-phase sweep), meeting rooms (adjacent overlap check), non-overlapping intervals (greedy by earliest end), meeting rooms II (min-heap of end times)
 ├── backtracking/         # combination sum (DFS with pruning), combination sum II (same-level duplicate skip), permutations (used-flag DFS), word search (grid DFS), subsets (start-index DFS), generate parentheses (open/close-count DFS), N-Queens (attack-set pruning), letter combinations (keypad DFS), palindrome partitioning (palindromic-piece DFS)
@@ -213,7 +215,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–132 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–134 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 
