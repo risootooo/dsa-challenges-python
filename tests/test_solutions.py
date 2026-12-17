@@ -1990,3 +1990,35 @@ def test_longest_increasing_path_in_a_matrix():
         pass
     else:
         raise AssertionError("expected ValueError for ragged matrix")
+
+
+def test_find_first_and_last_position():
+    mod = load("binary_search/find_first_and_last_position.py")
+    assert mod.search_range([5, 7, 7, 8, 8, 10], 8) == [3, 4]
+    assert mod.search_range([5, 7, 7, 8, 8, 10], 5) == [0, 0]
+    assert mod.search_range([5, 7, 7, 8, 8, 10], 10) == [5, 5]
+    assert mod.search_range([2, 2, 2, 2], 2) == [0, 3]
+    assert mod.search_range([-3, -1, -1, 0, 4], -1) == [1, 2]
+    # Edge cases: empty, single hit, single miss
+    assert mod.search_range([], 0) == [-1, -1]
+    assert mod.search_range([1], 1) == [0, 0]
+    assert mod.search_range([1], 2) == [-1, -1]
+    # No-solution: between values, below all, above all
+    assert mod.search_range([5, 7, 7, 8, 8, 10], 6) == [-1, -1]
+    assert mod.search_range([5, 7, 7], 1) == [-1, -1]
+    assert mod.search_range([5, 7, 7], 99) == [-1, -1]
+
+
+def test_house_robber_iii():
+    mod = load("trees/house_robber_iii.py")
+    assert mod.rob(mod.build_tree([3, 2, 3, None, 3, None, 1])) == 7
+    assert mod.rob(mod.build_tree([3, 4, 5, 1, 3, None, 1])) == 9
+    assert mod.rob(mod.build_tree([4, 1, None, 2, None, 3])) == 7
+    assert mod.rob(mod.build_tree([2, None, 3, None, 4, None, 5])) == 8
+    assert mod.rob(mod.build_tree([4, 1, 1, 2, 2, 2, 2])) == 12  # root + grandchildren
+    # Edge cases: empty tree, single house, nothing worth robbing
+    assert mod.rob(None) == 0
+    assert mod.rob(mod.build_tree([])) == 0
+    assert mod.rob(mod.build_tree([7])) == 7
+    assert mod.rob(mod.build_tree([0, 0, 0])) == 0
+    assert mod.rob(mod.build_tree([-5, -1, -2])) == 0
