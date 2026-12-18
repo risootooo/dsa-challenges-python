@@ -2022,3 +2022,30 @@ def test_house_robber_iii():
     assert mod.rob(mod.build_tree([7])) == 7
     assert mod.rob(mod.build_tree([0, 0, 0])) == 0
     assert mod.rob(mod.build_tree([-5, -1, -2])) == 0
+
+
+def test_reconstruct_itinerary():
+    mod = load("advanced_graphs/reconstruct_itinerary.py")
+    assert mod.find_itinerary([["MUC", "LHR"], ["JFK", "MUC"], ["SFO", "SJC"], ["LHR", "SFO"]]) == ["JFK", "MUC", "LHR", "SFO", "SJC"]
+    assert mod.find_itinerary([["JFK", "SFO"], ["JFK", "ATL"], ["SFO", "ATL"], ["ATL", "JFK"], ["ATL", "SFO"]]) == ["JFK", "ATL", "JFK", "SFO", "ATL", "SFO"]
+    assert mod.find_itinerary([["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]) == ["JFK", "NRT", "JFK", "KUL"]
+    # Edge cases: no tickets, single ticket, round trip
+    assert mod.find_itinerary([]) == []
+    assert mod.find_itinerary([["JFK", "AAA"]]) == ["JFK", "AAA"]
+    assert mod.find_itinerary([["JFK", "AAA"], ["AAA", "JFK"]]) == ["JFK", "AAA", "JFK"]
+    # No-solution: tickets disconnected from JFK
+    assert mod.find_itinerary([["AAA", "BBB"]]) == []
+
+
+def test_reverse_nodes_in_k_group():
+    mod = load("linked_list/reverse_nodes_in_k_group.py")
+    run = lambda vals, k: mod.list_to_array(mod.reverse_k_group(mod.build_list(vals), k))
+    assert run([1, 2, 3, 4, 5], 2) == [2, 1, 4, 3, 5]
+    assert run([1, 2, 3, 4, 5], 3) == [3, 2, 1, 4, 5]
+    assert run([1, 2, 3, 4, 5, 6], 3) == [3, 2, 1, 6, 5, 4]
+    assert run([1, 2, 3, 4], 4) == [4, 3, 2, 1]
+    assert run([1, 2, 3], 1) == [1, 2, 3]
+    # Edge cases: empty, single, k larger than list (no full group)
+    assert mod.reverse_k_group(None, 2) is None
+    assert run([1], 2) == [1]
+    assert run([1, 2], 5) == [1, 2]
