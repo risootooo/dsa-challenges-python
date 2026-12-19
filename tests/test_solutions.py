@@ -2049,3 +2049,49 @@ def test_reverse_nodes_in_k_group():
     assert mod.reverse_k_group(None, 2) is None
     assert run([1], 2) == [1]
     assert run([1, 2], 5) == [1, 2]
+
+
+def test_is_graph_bipartite():
+    mod = load("graphs/is_graph_bipartite.py")
+    assert mod.is_bipartite([[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]]) is False
+    assert mod.is_bipartite([[1, 3], [0, 2], [1, 3], [0, 2]]) is True
+    assert mod.is_bipartite([[1, 2], [0, 2], [0, 1]]) is False
+    assert mod.is_bipartite([[1], [0, 2], [1, 3], [2, 4], [3]]) is True
+    # Disconnected components are checked independently
+    assert mod.is_bipartite([[1], [0], [3, 4], [2, 4], [2, 3]]) is False
+    assert mod.is_bipartite([[1], [0], [3], [2]]) is True
+    # Edge cases: empty, single, isolated nodes, self-loop
+    assert mod.is_bipartite([]) is True
+    assert mod.is_bipartite([[]]) is True
+    assert mod.is_bipartite([[], [], []]) is True
+    assert mod.is_bipartite([[0]]) is False
+    # No-solution input: neighbour label out of range
+    try:
+        mod.is_bipartite([[1], [5]])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for out-of-range neighbour")
+
+
+def test_coin_change_ii():
+    mod = load("dynamic_programming/coin_change_ii.py")
+    assert mod.coin_change_ii(5, [1, 2, 5]) == 4
+    assert mod.coin_change_ii(3, [2]) == 0
+    assert mod.coin_change_ii(10, [10]) == 1
+    assert mod.coin_change_ii(4, [1, 2, 3]) == 4
+    assert mod.coin_change_ii(100, [1, 2, 5, 10, 20, 50, 100]) == 4563
+    assert mod.coin_change_ii(5, [1, 1, 2, 5, 5]) == 4
+    # Edge cases: zero amount, no coins, single coin
+    assert mod.coin_change_ii(0, [1, 2, 5]) == 1
+    assert mod.coin_change_ii(0, []) == 1
+    assert mod.coin_change_ii(5, []) == 0
+    assert mod.coin_change_ii(1, [1]) == 1
+    # No-solution inputs: negative amount, non-positive coin
+    for bad_amount, bad_coins in [(-1, [1]), (5, [0]), (5, [1, -2])]:
+        try:
+            mod.coin_change_ii(bad_amount, bad_coins)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"expected ValueError for {bad_amount}, {bad_coins}")
