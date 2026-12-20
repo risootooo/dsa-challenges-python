@@ -2095,3 +2095,38 @@ def test_coin_change_ii():
             pass
         else:
             raise AssertionError(f"expected ValueError for {bad_amount}, {bad_coins}")
+
+
+def test_min_cost_to_connect_all_points():
+    mod = load("advanced_graphs/min_cost_to_connect_all_points.py")
+    assert mod.min_cost_connect_points([[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]) == 20
+    assert mod.min_cost_connect_points([[3, 12], [-2, 5], [-4, 1]]) == 18
+    assert mod.min_cost_connect_points([[0, 0], [1, 1], [1, 0], [-1, 1]]) == 4
+    # Edge cases: empty, single point, duplicates connect at zero cost
+    assert mod.min_cost_connect_points([]) == 0
+    assert mod.min_cost_connect_points([[5, 5]]) == 0
+    assert mod.min_cost_connect_points([[1, 1], [1, 1], [1, 1]]) == 0
+    assert mod.min_cost_connect_points([[0, 0], [0, 3]]) == 3
+    # No-solution input: malformed point
+    try:
+        mod.min_cost_connect_points([[0, 0], [1]])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for malformed point")
+
+
+def test_subarray_sum_equals_k():
+    mod = load("hashmaps/subarray_sum_equals_k.py")
+    assert mod.subarray_sum([1, 1, 1], 2) == 2
+    assert mod.subarray_sum([1, 2, 3], 3) == 2
+    assert mod.subarray_sum([1, -1, 0], 0) == 3
+    assert mod.subarray_sum([3, 4, 7, 2, -3, 1, 4, 2], 7) == 4
+    # Edge cases: empty, single element hit and miss, all zeros
+    assert mod.subarray_sum([], 0) == 0
+    assert mod.subarray_sum([5], 5) == 1
+    assert mod.subarray_sum([5], 4) == 0
+    assert mod.subarray_sum([0, 0, 0], 0) == 6
+    # No-solution case: no subarray reaches k
+    assert mod.subarray_sum([1, 2, 3], 100) == 0
+    assert mod.subarray_sum([-1, -2, -3], 1) == 0
