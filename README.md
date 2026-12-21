@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-142%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-142-orange.svg)
+![Tests](https://img.shields.io/badge/tests-144%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-144-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **142 data structures and algorithms
+A practice and portfolio repository of **144 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 142
+complexity, plus a `__main__` self-check. A pytest suite covers all 144
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–142)
+## Problems — Advanced (31–144)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -193,6 +193,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 140 | Coin Change II | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 141 | Min Cost to Connect All Points | Advanced Graphs | Medium | O(n² log n) | O(n²) |
 | 142 | Subarray Sum Equals K | Hash Maps | Medium | O(n) | O(n) |
+| 143 | Walls and Gates | Graphs | Medium | O(rows·cols) | O(rows·cols) |
+| 144 | Maximal Square | Dynamic Programming | Medium | O(rows·cols) | O(cols) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -223,7 +225,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–142 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–144 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 

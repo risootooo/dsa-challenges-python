@@ -2130,3 +2130,36 @@ def test_subarray_sum_equals_k():
     # No-solution case: no subarray reaches k
     assert mod.subarray_sum([1, 2, 3], 100) == 0
     assert mod.subarray_sum([-1, -2, -3], 1) == 0
+
+
+def test_walls_and_gates():
+    mod = load("graphs/walls_and_gates.py")
+    inf = mod.INF
+    grid = [[inf, -1, 0, inf], [inf, inf, inf, -1],
+            [inf, -1, inf, -1], [0, -1, inf, inf]]
+    assert mod.walls_and_gates(grid) == [[3, -1, 0, 1], [2, 2, 1, -1],
+                                         [1, -1, 2, -1], [0, -1, 3, 4]]
+    assert grid[0][0] == inf  # input untouched
+    # Edge cases: empty, single gate, single room
+    assert mod.walls_and_gates([]) == []
+    assert mod.walls_and_gates([[0]]) == [[0]]
+    assert mod.walls_and_gates([[inf, 0, inf]]) == [[1, 0, 1]]
+    # No-solution cases: no gate, or walled off from every gate
+    assert mod.walls_and_gates([[inf]]) == [[inf]]
+    assert mod.walls_and_gates([[inf, -1, 0]]) == [[inf, -1, 0]]
+
+
+def test_maximal_square():
+    mod = load("dynamic_programming/maximal_square.py")
+    assert mod.maximal_square([["1", "0", "1", "0", "0"],
+                               ["1", "0", "1", "1", "1"],
+                               ["1", "1", "1", "1", "1"],
+                               ["1", "0", "0", "1", "0"]]) == 4
+    assert mod.maximal_square([["0", "1"], ["1", "0"]]) == 1
+    assert mod.maximal_square([["1"] * 3] * 3) == 9
+    # Edge cases: empty, single cells
+    assert mod.maximal_square([]) == 0
+    assert mod.maximal_square([["1"]]) == 1
+    assert mod.maximal_square([["0"]]) == 0
+    # No-solution case: no ones at all
+    assert mod.maximal_square([["0", "0"], ["0", "0"]]) == 0
