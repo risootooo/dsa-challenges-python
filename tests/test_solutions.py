@@ -2163,3 +2163,46 @@ def test_maximal_square():
     assert mod.maximal_square([["0"]]) == 0
     # No-solution case: no ones at all
     assert mod.maximal_square([["0", "0"], ["0", "0"]]) == 0
+
+
+def test_flatten_binary_tree_to_linked_list():
+    mod = load("trees/flatten_binary_tree_to_linked_list.py")
+
+    def run(values):
+        root = mod.build_tree(values)
+        mod.flatten(root)
+        return mod.to_list(root)
+
+    assert run([1, 2, 5, 3, 4, None, 6]) == [1, 2, 3, 4, 5, 6]
+    assert run([1, 2, 3]) == [1, 2, 3]
+    # Left-only and right-only chains keep pre-order
+    assert run([1, 2, None, 3]) == [1, 2, 3]
+    assert run([1, None, 2, None, 3]) == [1, 2, 3]
+    # Edge cases: empty, single
+    assert run([]) == []
+    assert run([0]) == [0]
+    mod.flatten(None)  # no-op, must not raise
+
+
+def test_top_k_frequent_words():
+    mod = load("heap/top_k_frequent_words.py")
+    assert mod.top_k_frequent(
+        ["i", "love", "leetcode", "i", "love", "coding"], 2) == ["i", "love"]
+    assert mod.top_k_frequent(
+        ["the", "day", "is", "sunny", "the", "the", "the",
+         "sunny", "is", "is"], 4) == ["the", "is", "sunny", "day"]
+    # Ties break lexicographically ascending
+    assert mod.top_k_frequent(["b", "a", "b", "a", "c"], 3) == ["a", "b", "c"]
+    assert mod.top_k_frequent(["b", "a"], 1) == ["a"]
+    # Edge cases: empty, single, k=0, k larger than distinct count
+    assert mod.top_k_frequent([], 2) == []
+    assert mod.top_k_frequent(["a"], 1) == ["a"]
+    assert mod.top_k_frequent(["a", "b"], 0) == []
+    assert mod.top_k_frequent(["x", "y"], 5) == ["x", "y"]
+    # No-solution input: negative k
+    try:
+        mod.top_k_frequent(["a"], -1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("expected ValueError for negative k")

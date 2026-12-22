@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-144%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-144-orange.svg)
+![Tests](https://img.shields.io/badge/tests-146%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-146-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **144 data structures and algorithms
+A practice and portfolio repository of **146 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 144
+complexity, plus a `__main__` self-check. A pytest suite covers all 146
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–144)
+## Problems — Advanced (31–146)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -195,6 +195,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 142 | Subarray Sum Equals K | Hash Maps | Medium | O(n) | O(n) |
 | 143 | Walls and Gates | Graphs | Medium | O(rows·cols) | O(rows·cols) |
 | 144 | Maximal Square | Dynamic Programming | Medium | O(rows·cols) | O(cols) |
+| 145 | Flatten Binary Tree to Linked List | Trees | Medium | O(n) | O(1) extra |
+| 146 | Top K Frequent Words | Heap | Medium | O(n log k) | O(n) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -211,9 +213,9 @@ dsa-challenges-python/
 ├── binary_search/        # classic, rotated array, 2D matrix, binary search on the answer (Koko), minimum in rotated array, peak element (binary search on the slope), 2D matrix II (staircase search), median of two sorted arrays (partition binary search), first/last position (left/right-biased binary search)
 ├── stack/                # parentheses, monotonic stack, largest rectangle in histogram, reverse polish notation (operand stack), asteroid collision (survivor stack), decode string (count + string stacks), car fleet (fleet arrival-time stack)
 ├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy), remove nth from end (gap two pointers), reverse nodes in k-group (probe + in-place group reversal) (with ListNode helpers)
-├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel), count good nodes (root-path maximum DFS), house robber III (rob/skip pair tree DP)
+├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel), count good nodes (root-path maximum DFS), house robber III (rob/skip pair tree DP), flatten binary tree (Morris-style predecessor splice)
 ├── graphs/               # island counting, flood fill (grid DFS), rotting oranges (BFS), pacific-atlantic, word ladder (wildcard-pattern BFS), surrounded regions (border DFS), accounts merge (union-find over shared emails), number of provinces (connected components DFS), 01 matrix (multi-source BFS), graph valid tree (union-find cycle check), minimum height trees (leaf peeling to the centre), alien dictionary (adjacent-pair precedence + Kahn topological sort), is graph bipartite (BFS 2-colouring)
-├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap), last stone weight (negated max-heap smashing), kth smallest in a sorted matrix (row-merge min-heap)
+├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap), last stone weight (negated max-heap smashing), kth smallest in a sorted matrix (row-merge min-heap), top k frequent words (bounded heap, reversed-string tie-break)
 ├── dynamic_programming/  # stairs, coin change, house robber, house robber II (circular: two linear passes), LCS, decode ways, unique paths (grid DP), palindromic substrings (expand around centre), jump game (greedy furthest-reach), jump game II (greedy level expansion), target sum (reachable-sums DP), maximum product subarray (max/min running product), longest palindromic subsequence (interval DP, rolling rows), combination sum IV (order-sensitive sequence counting), longest increasing path in a matrix (memoised DFS on the increasing-value DAG), coin change II (coins-outer unbounded-knapsack counting)
 ├── design/               # LRU cache (hash map + doubly linked list), min stack, time-based key-value store, kth largest in a stream (bounded min-heap), LFU cache (frequency buckets + min-frequency pointer)
 ├── tries/                # trie implementation, word search II, word dictionary (wildcard '.' search)
@@ -225,7 +227,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–144 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–146 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 
