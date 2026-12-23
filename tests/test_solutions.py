@@ -2243,3 +2243,195 @@ def test_minimum_size_subarray_sum():
             pass
         else:
             raise AssertionError("expected ValueError for non-positive nums")
+
+
+def test_evaluate_division():
+    mod = load("graphs/evaluate_division.py")
+    assert mod.calc_equation(
+        [["a", "b"], ["b", "c"]], [2.0, 3.0],
+        [["a", "c"], ["b", "a"], ["a", "e"], ["a", "a"], ["x", "x"]],
+    ) == [6.0, 0.5, -1.0, 1.0, -1.0]
+    assert mod.calc_equation(
+        [["a", "b"], ["b", "c"], ["bc", "cd"]], [1.5, 2.5, 5.0],
+        [["a", "c"], ["c", "b"], ["bc", "cd"], ["cd", "bc"]],
+    ) == [3.75, 0.4, 5.0, 0.2]
+    # Edge cases: no equations, disconnected components, unknown vars
+    assert mod.calc_equation([], [], [["a", "b"]]) == [-1.0]
+    assert mod.calc_equation(
+        [["a", "b"], ["c", "d"]], [2.0, 4.0], [["a", "d"]]) == [-1.0]
+    assert mod.calc_equation([["a", "b"]], [2.0], []) == []
+
+
+def test_best_time_to_buy_and_sell_stock_with_cooldown():
+    mod = load(
+        "dynamic_programming/"
+        "best_time_to_buy_and_sell_stock_with_cooldown.py")
+    assert mod.max_profit_cooldown([1, 2, 3, 0, 2]) == 3
+    assert mod.max_profit_cooldown([1, 2, 4]) == 3
+    assert mod.max_profit_cooldown([1, 2, 3, 4, 5]) == 4
+    # Cooldown actually binds: without it [1,3,2,4] would allow 2+2
+    assert mod.max_profit_cooldown([1, 3, 2, 4]) == 3
+    # Edge cases: empty, single, strictly falling
+    assert mod.max_profit_cooldown([]) == 0
+    assert mod.max_profit_cooldown([1]) == 0
+    assert mod.max_profit_cooldown([5, 4, 3, 2, 1]) == 0
+
+
+def test_path_sum_iii():
+    mod = load("trees/path_sum_iii.py")
+    tree = mod.build_tree([10, 5, -3, 3, 2, None, 11, 3, -2, None, 1])
+    assert mod.path_sum(tree, 8) == 3
+    assert mod.path_sum(
+        mod.build_tree([5, 4, 8, 11, None, 13, 4, 7, 2,
+                        None, None, 5, 1]), 22) == 3
+    # Negative values: paths may start below the root
+    assert mod.path_sum(mod.build_tree([1, -2, -3]), -1) == 1
+    # Edge cases: empty, single match, single miss
+    assert mod.path_sum(None, 0) == 0
+    assert mod.path_sum(mod.build_tree([1]), 1) == 1
+    assert mod.path_sum(mod.build_tree([1]), 2) == 0
+
+
+def test_find_k_pairs_with_smallest_sums():
+    mod = load("heap/find_k_pairs_with_smallest_sums.py")
+    assert mod.k_smallest_pairs([1, 7, 11], [2, 4, 6], 3) == [
+        [1, 2], [1, 4], [1, 6]]
+    assert mod.k_smallest_pairs([1, 1, 2], [1, 2, 3], 2) == [[1, 1], [1, 1]]
+    # k larger than the total number of pairs returns all of them
+    assert mod.k_smallest_pairs([1, 2], [3], 3) == [[1, 3], [2, 3]]
+    assert mod.k_smallest_pairs([-2, 0], [-1, 5], 3) == [
+        [-2, -1], [0, -1], [-2, 5]]
+    # Edge cases: empty input, k=0
+    assert mod.k_smallest_pairs([], [1], 1) == []
+    assert mod.k_smallest_pairs([1], [], 1) == []
+    assert mod.k_smallest_pairs([1], [2], 0) == []
+
+
+def test_max_consecutive_ones_iii():
+    mod = load("sliding_window/max_consecutive_ones_iii.py")
+    assert mod.longest_ones([1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2) == 6
+    assert mod.longest_ones(
+        [0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1], 3) == 10
+    # Edge cases: empty, k=0 with no ones, k covering every zero
+    assert mod.longest_ones([], 2) == 0
+    assert mod.longest_ones([0, 0, 0], 0) == 0
+    assert mod.longest_ones([0, 0, 0], 5) == 3
+    assert mod.longest_ones([1, 1, 1], 0) == 3
+
+
+def test_capacity_to_ship_packages():
+    mod = load("binary_search/capacity_to_ship_packages.py")
+    assert mod.ship_within_days([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5) == 15
+    assert mod.ship_within_days([3, 2, 2, 4, 1, 4], 3) == 6
+    assert mod.ship_within_days([1, 2, 3, 1, 1], 4) == 3
+    # One day forces capacity = total; many days allow the heaviest item
+    assert mod.ship_within_days([1, 2, 3], 1) == 6
+    assert mod.ship_within_days([1, 2, 3], 3) == 3
+    # Edge cases: empty, single package
+    assert mod.ship_within_days([], 3) == 0
+    assert mod.ship_within_days([10], 1) == 10
+
+
+def test_insert_delete_getrandom():
+    mod = load("design/insert_delete_getrandom.py")
+    s = mod.RandomizedSet(seed=42)
+    assert s.insert(1) is True
+    assert s.remove(2) is False
+    assert s.insert(2) is True
+    assert s.get_random() in (1, 2)
+    assert s.remove(1) is True
+    assert s.insert(2) is False
+    assert s.get_random() == 2
+    # Removing the last-inserted element and re-inserting works
+    assert s.remove(2) is True
+    assert len(s) == 0
+    assert s.insert(2) is True
+    assert s.get_random() == 2
+    # Swap-with-last keeps every remaining element reachable
+    t = mod.RandomizedSet(seed=7)
+    for value in range(10):
+        assert t.insert(value) is True
+    for value in (0, 5, 9):
+        assert t.remove(value) is True
+    assert len(t) == 7
+    assert {t.get_random() for _ in range(200)} <= set(range(10)) - {0, 5, 9}
+    # Empty set: get_random raises
+    try:
+        mod.RandomizedSet().get_random()
+    except IndexError:
+        pass
+    else:
+        raise AssertionError("expected IndexError on empty set")
+
+
+def test_minimum_number_of_arrows_to_burst_balloons():
+    mod = load("intervals/minimum_number_of_arrows_to_burst_balloons.py")
+    assert mod.find_min_arrow_shots(
+        [[10, 16], [2, 8], [1, 6], [7, 12]]) == 2
+    assert mod.find_min_arrow_shots([[1, 2], [3, 4], [5, 6], [7, 8]]) == 4
+    # Touching intervals share an arrow at the shared endpoint
+    assert mod.find_min_arrow_shots([[1, 2], [2, 3], [3, 4], [4, 5]]) == 2
+    assert mod.find_min_arrow_shots([[1, 10], [2, 3], [4, 5]]) == 2
+    # Edge cases: empty, single point balloon
+    assert mod.find_min_arrow_shots([]) == 0
+    assert mod.find_min_arrow_shots([[5, 5]]) == 1
+
+
+def test_subsets_ii():
+    mod = load("backtracking/subsets_ii.py")
+    assert sorted(mod.subsets_with_dup([1, 2, 2])) == sorted(
+        [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]])
+    assert sorted(mod.subsets_with_dup([4, 4, 4, 1, 4])) == sorted([
+        [], [1], [1, 4], [1, 4, 4], [1, 4, 4, 4], [1, 4, 4, 4, 4],
+        [4], [4, 4], [4, 4, 4], [4, 4, 4, 4]])
+    # No duplicates in the output even with heavy repetition
+    result = mod.subsets_with_dup([2, 2, 2])
+    assert sorted(result) == [[], [2], [2, 2], [2, 2, 2]]
+    # Edge cases: empty, single
+    assert mod.subsets_with_dup([]) == [[]]
+    assert mod.subsets_with_dup([0]) == [[], [0]]
+
+
+def test_add_two_numbers():
+    mod = load("linked_list/add_two_numbers.py")
+    assert mod.list_to_array(mod.add_two_numbers(
+        mod.build_list([2, 4, 3]), mod.build_list([5, 6, 4]))) == [7, 0, 8]
+    assert mod.list_to_array(mod.add_two_numbers(
+        mod.build_list([9, 9, 9, 9, 9, 9, 9]),
+        mod.build_list([9, 9, 9, 9]))) == [8, 9, 9, 9, 0, 0, 0, 1]
+    # Edge cases: zeros, one side empty, both empty
+    assert mod.list_to_array(mod.add_two_numbers(
+        mod.build_list([0]), mod.build_list([0]))) == [0]
+    assert mod.list_to_array(
+        mod.add_two_numbers(mod.build_list([5]), None)) == [5]
+    assert mod.add_two_numbers(None, None) is None
+
+
+def test_basic_calculator_ii():
+    mod = load("stack/basic_calculator_ii.py")
+    assert mod.calculate("3+2*2") == 7
+    assert mod.calculate(" 3/2 ") == 1
+    assert mod.calculate(" 3+5 / 2 ") == 5
+    assert mod.calculate("14-3/2") == 13
+    assert mod.calculate("2*3+4*5") == 26
+    # Division truncates toward zero, including for negatives
+    assert mod.calculate("0-7/2") == -3
+    # Edge cases: single number, zero result
+    assert mod.calculate("42") == 42
+    assert mod.calculate("1-1") == 0
+
+
+def test_replace_words():
+    mod = load("tries/replace_words.py")
+    assert mod.replace_words(
+        ["cat", "bat", "rat"],
+        "the cattle was rattled by the battery",
+    ) == "the cat was rat by the bat"
+    assert mod.replace_words(
+        ["a", "b", "c"], "aadsfasf absbs bbab cadsfafs") == "a a b c"
+    # Shortest root wins when several roots prefix the same word
+    assert mod.replace_words(["catt", "cat"], "cattle") == "cat"
+    # Edge cases: empty dictionary, empty sentence, no match
+    assert mod.replace_words([], "nothing changes") == "nothing changes"
+    assert mod.replace_words(["cat"], "") == ""
+    assert mod.replace_words(["dog"], "cat bird") == "cat bird"

@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-148%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-148-orange.svg)
+![Tests](https://img.shields.io/badge/tests-160%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-160-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **148 data structures and algorithms
+A practice and portfolio repository of **160 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 148
+complexity, plus a `__main__` self-check. A pytest suite covers all 160
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–148)
+## Problems — Advanced (31–160)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -199,6 +199,18 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 146 | Top K Frequent Words | Heap | Medium | O(n log k) | O(n) |
 | 147 | Binary Tree Paths | Trees | Easy | O(n·h) | O(h) |
 | 148 | Minimum Size Subarray Sum | Sliding Window | Medium | O(n) | O(1) |
+| 149 | Evaluate Division | Graphs | Medium | O(Q·(V+E)) | O(V+E) |
+| 150 | Best Time to Buy and Sell Stock with Cooldown | Dynamic Programming | Medium | O(n) | O(1) |
+| 151 | Path Sum III | Trees | Medium | O(n) | O(h) |
+| 152 | Find K Pairs with Smallest Sums | Heap | Medium | O(k log k) | O(k) |
+| 153 | Max Consecutive Ones III | Sliding Window | Medium | O(n) | O(1) |
+| 154 | Capacity To Ship Packages Within D Days | Binary Search | Medium | O(n log sum) | O(1) |
+| 155 | Insert Delete GetRandom O(1) | Design | Medium | O(1) avg | O(n) |
+| 156 | Minimum Number of Arrows to Burst Balloons | Intervals | Medium | O(n log n) | O(n) |
+| 157 | Subsets II | Backtracking | Medium | O(n·2^n) | O(n) |
+| 158 | Add Two Numbers | Linked List | Medium | O(max(m,n)) | O(max(m,n)) |
+| 159 | Basic Calculator II | Stack | Medium | O(n) | O(n) |
+| 160 | Replace Words | Tries | Medium | O(total chars) | O(total root chars) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -211,25 +223,25 @@ dsa-challenges-python/
 ├── strings/              # anagrams, prefixes, KMP search, palindromic substrings, partition labels (last-occurrence greedy)
 ├── hashmaps/             # two sum, grouping by canonical key, longest consecutive sequence (hash-set starts), subarray sum equals k (prefix-sum frequencies)
 ├── two_pointers/         # palindrome, container, 3Sum, trapping rain water (two-pointer bounds), sort colors (Dutch national flag)
-├── sliding_window/       # longest/minimum window, monotonic-deque maximum, character replacement (feasible-window check), permutation in string (fixed-window counts), find all anagrams (fixed-window counts), minimum size subarray sum (expand/shrink monotonic window)
-├── binary_search/        # classic, rotated array, 2D matrix, binary search on the answer (Koko), minimum in rotated array, peak element (binary search on the slope), 2D matrix II (staircase search), median of two sorted arrays (partition binary search), first/last position (left/right-biased binary search)
-├── stack/                # parentheses, monotonic stack, largest rectangle in histogram, reverse polish notation (operand stack), asteroid collision (survivor stack), decode string (count + string stacks), car fleet (fleet arrival-time stack)
-├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy), remove nth from end (gap two pointers), reverse nodes in k-group (probe + in-place group reversal) (with ListNode helpers)
-├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel), count good nodes (root-path maximum DFS), house robber III (rob/skip pair tree DP), flatten binary tree (Morris-style predecessor splice), binary tree paths (root-to-leaf DFS backtracking)
-├── graphs/               # island counting, flood fill (grid DFS), rotting oranges (BFS), pacific-atlantic, word ladder (wildcard-pattern BFS), surrounded regions (border DFS), accounts merge (union-find over shared emails), number of provinces (connected components DFS), 01 matrix (multi-source BFS), graph valid tree (union-find cycle check), minimum height trees (leaf peeling to the centre), alien dictionary (adjacent-pair precedence + Kahn topological sort), is graph bipartite (BFS 2-colouring)
-├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap), last stone weight (negated max-heap smashing), kth smallest in a sorted matrix (row-merge min-heap), top k frequent words (bounded heap, reversed-string tie-break)
-├── dynamic_programming/  # stairs, coin change, house robber, house robber II (circular: two linear passes), LCS, decode ways, unique paths (grid DP), palindromic substrings (expand around centre), jump game (greedy furthest-reach), jump game II (greedy level expansion), target sum (reachable-sums DP), maximum product subarray (max/min running product), longest palindromic subsequence (interval DP, rolling rows), combination sum IV (order-sensitive sequence counting), longest increasing path in a matrix (memoised DFS on the increasing-value DAG), coin change II (coins-outer unbounded-knapsack counting)
-├── design/               # LRU cache (hash map + doubly linked list), min stack, time-based key-value store, kth largest in a stream (bounded min-heap), LFU cache (frequency buckets + min-frequency pointer)
-├── tries/                # trie implementation, word search II, word dictionary (wildcard '.' search)
+├── sliding_window/       # longest/minimum window, monotonic-deque maximum, character replacement (feasible-window check), permutation in string (fixed-window counts), find all anagrams (fixed-window counts), minimum size subarray sum (expand/shrink monotonic window), max consecutive ones III (at-most-k-zeros window)
+├── binary_search/        # classic, rotated array, 2D matrix, binary search on the answer (Koko), minimum in rotated array, peak element (binary search on the slope), 2D matrix II (staircase search), median of two sorted arrays (partition binary search), first/last position (left/right-biased binary search), capacity to ship packages (binary search on the answer)
+├── stack/                # parentheses, monotonic stack, largest rectangle in histogram, reverse polish notation (operand stack), asteroid collision (survivor stack), decode string (count + string stacks), car fleet (fleet arrival-time stack), basic calculator II (signed-term stack)
+├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy), remove nth from end (gap two pointers), reverse nodes in k-group (probe + in-place group reversal), add two numbers (digit carry walk) (with ListNode helpers)
+├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel), count good nodes (root-path maximum DFS), house robber III (rob/skip pair tree DP), flatten binary tree (Morris-style predecessor splice), binary tree paths (root-to-leaf DFS backtracking), path sum III (root-path prefix-sum frequencies)
+├── graphs/               # island counting, flood fill (grid DFS), rotting oranges (BFS), pacific-atlantic, word ladder (wildcard-pattern BFS), surrounded regions (border DFS), accounts merge (union-find over shared emails), number of provinces (connected components DFS), 01 matrix (multi-source BFS), graph valid tree (union-find cycle check), minimum height trees (leaf peeling to the centre), alien dictionary (adjacent-pair precedence + Kahn topological sort), is graph bipartite (BFS 2-colouring), evaluate division (weighted-ratio DFS)
+├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap), last stone weight (negated max-heap smashing), kth smallest in a sorted matrix (row-merge min-heap), top k frequent words (bounded heap, reversed-string tie-break), find k pairs with smallest sums (row-merge min-heap)
+├── dynamic_programming/  # stairs, coin change, house robber, house robber II (circular: two linear passes), LCS, decode ways, unique paths (grid DP), palindromic substrings (expand around centre), jump game (greedy furthest-reach), jump game II (greedy level expansion), target sum (reachable-sums DP), maximum product subarray (max/min running product), longest palindromic subsequence (interval DP, rolling rows), combination sum IV (order-sensitive sequence counting), longest increasing path in a matrix (memoised DFS on the increasing-value DAG), coin change II (coins-outer unbounded-knapsack counting), stock with cooldown (three-state DP)
+├── design/               # LRU cache (hash map + doubly linked list), min stack, time-based key-value store, kth largest in a stream (bounded min-heap), LFU cache (frequency buckets + min-frequency pointer), insert/delete/getRandom O(1) (list + index map swap-remove)
+├── tries/                # trie implementation, word search II, word dictionary (wildcard '.' search), replace words (shortest-root trie walk)
 ├── advanced_graphs/      # Dijkstra, Bellman-Ford, Kahn topo sort, union-find, swim in rising water (minimax Dijkstra), reconstruct itinerary (Hierholzer Eulerian trail), min cost to connect all points (Prim MST)
 ├── advanced_dp/          # LIS O(n log n), edit distance, knapsack, word break, partition equal subset sum (subset-sum DP), interleaving string (rolling-row DP)
-├── intervals/            # merge intervals (sort + sweep), insert interval (three-phase sweep), meeting rooms (adjacent overlap check), non-overlapping intervals (greedy by earliest end), meeting rooms II (min-heap of end times)
-├── backtracking/         # combination sum (DFS with pruning), combination sum II (same-level duplicate skip), permutations (used-flag DFS), word search (grid DFS), subsets (start-index DFS), generate parentheses (open/close-count DFS), N-Queens (attack-set pruning), letter combinations (keypad DFS), palindrome partitioning (palindromic-piece DFS)
+├── intervals/            # merge intervals (sort + sweep), insert interval (three-phase sweep), meeting rooms (adjacent overlap check), non-overlapping intervals (greedy by earliest end), meeting rooms II (min-heap of end times), minimum arrows to burst balloons (greedy by earliest end)
+├── backtracking/         # combination sum (DFS with pruning), combination sum II (same-level duplicate skip), permutations (used-flag DFS), word search (grid DFS), subsets (start-index DFS), generate parentheses (open/close-count DFS), N-Queens (attack-set pruning), letter combinations (keypad DFS), palindrome partitioning (palindromic-piece DFS), subsets II (same-level duplicate skip)
 ├── docs/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–148 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–160 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 
