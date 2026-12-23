@@ -2206,3 +2206,40 @@ def test_top_k_frequent_words():
         pass
     else:
         raise AssertionError("expected ValueError for negative k")
+
+
+def test_binary_tree_paths():
+    mod = load("trees/binary_tree_paths.py")
+    assert mod.binary_tree_paths(mod.build_tree([1, 2, 3, None, 5])) == [
+        "1->2->5", "1->3"]
+    assert mod.binary_tree_paths(mod.build_tree([1, 2, 3, 4, 5, 6, 7])) == [
+        "1->2->4", "1->2->5", "1->3->6", "1->3->7"]
+    # One-sided chains produce a single path; negatives format plainly
+    assert mod.binary_tree_paths(mod.build_tree([1, 2, None, 3])) == ["1->2->3"]
+    assert mod.binary_tree_paths(mod.build_tree([-1, -2, 3])) == ["-1->-2", "-1->3"]
+    # Edge cases: empty, single
+    assert mod.binary_tree_paths(None) == []
+    assert mod.binary_tree_paths(mod.build_tree([])) == []
+    assert mod.binary_tree_paths(mod.build_tree([0])) == ["0"]
+
+
+def test_minimum_size_subarray_sum():
+    mod = load("sliding_window/minimum_size_subarray_sum.py")
+    assert mod.min_sub_array_len(7, [2, 3, 1, 2, 4, 3]) == 2
+    assert mod.min_sub_array_len(4, [1, 4, 4]) == 1
+    assert mod.min_sub_array_len(15, [1, 2, 3, 4, 5]) == 5
+    assert mod.min_sub_array_len(6, [10, 2, 3]) == 1
+    # Edge cases: empty, single, target already met by one element
+    assert mod.min_sub_array_len(5, []) == 0
+    assert mod.min_sub_array_len(5, [5]) == 1
+    assert mod.min_sub_array_len(1, [1]) == 1
+    # No-solution case: total sum below target
+    assert mod.min_sub_array_len(11, [1, 1, 1, 1, 1, 1, 1, 1]) == 0
+    # Non-positive values break the monotonic window: rejected
+    for bad in ([1, -1, 3], [0, 5]):
+        try:
+            mod.min_sub_array_len(3, bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("expected ValueError for non-positive nums")
