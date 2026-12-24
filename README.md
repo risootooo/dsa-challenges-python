@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-160%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-160-orange.svg)
+![Tests](https://img.shields.io/badge/tests-162%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-162-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **160 data structures and algorithms
+A practice and portfolio repository of **162 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 160
+complexity, plus a `__main__` self-check. A pytest suite covers all 162
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–160)
+## Problems — Advanced (31–162)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -211,6 +211,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 158 | Add Two Numbers | Linked List | Medium | O(max(m,n)) | O(max(m,n)) |
 | 159 | Basic Calculator II | Stack | Medium | O(n) | O(n) |
 | 160 | Replace Words | Tries | Medium | O(total chars) | O(total root chars) |
+| 161 | Longest Valid Parentheses | Stack | Hard | O(n) | O(n) |
+| 162 | Rotate List | Linked List | Medium | O(n) | O(1) extra |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -225,8 +227,8 @@ dsa-challenges-python/
 ├── two_pointers/         # palindrome, container, 3Sum, trapping rain water (two-pointer bounds), sort colors (Dutch national flag)
 ├── sliding_window/       # longest/minimum window, monotonic-deque maximum, character replacement (feasible-window check), permutation in string (fixed-window counts), find all anagrams (fixed-window counts), minimum size subarray sum (expand/shrink monotonic window), max consecutive ones III (at-most-k-zeros window)
 ├── binary_search/        # classic, rotated array, 2D matrix, binary search on the answer (Koko), minimum in rotated array, peak element (binary search on the slope), 2D matrix II (staircase search), median of two sorted arrays (partition binary search), first/last position (left/right-biased binary search), capacity to ship packages (binary search on the answer)
-├── stack/                # parentheses, monotonic stack, largest rectangle in histogram, reverse polish notation (operand stack), asteroid collision (survivor stack), decode string (count + string stacks), car fleet (fleet arrival-time stack), basic calculator II (signed-term stack)
-├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy), remove nth from end (gap two pointers), reverse nodes in k-group (probe + in-place group reversal), add two numbers (digit carry walk) (with ListNode helpers)
+├── stack/                # parentheses, monotonic stack, largest rectangle in histogram, reverse polish notation (operand stack), asteroid collision (survivor stack), decode string (count + string stacks), car fleet (fleet arrival-time stack), basic calculator II (signed-term stack), longest valid parentheses (sentinel-base index stack)
+├── linked_list/          # reversal, merging, reorder list (split + reverse + interleave), copy list with random pointer (hash map original -> copy), remove nth from end (gap two pointers), reverse nodes in k-group (probe + in-place group reversal), add two numbers (digit carry walk), rotate list (ring close + break) (with ListNode helpers)
 ├── trees/                # depth, inversion, BFS order, serialization, max path sum, BST validation, LCA, kth smallest in BST, diameter, zigzag level order, rebuild from preorder + inorder traversals, subtree of another tree (same-tree match at every node), balanced binary tree (bottom-up height sentinel), count good nodes (root-path maximum DFS), house robber III (rob/skip pair tree DP), flatten binary tree (Morris-style predecessor splice), binary tree paths (root-to-leaf DFS backtracking), path sum III (root-path prefix-sum frequencies)
 ├── graphs/               # island counting, flood fill (grid DFS), rotting oranges (BFS), pacific-atlantic, word ladder (wildcard-pattern BFS), surrounded regions (border DFS), accounts merge (union-find over shared emails), number of provinces (connected components DFS), 01 matrix (multi-source BFS), graph valid tree (union-find cycle check), minimum height trees (leaf peeling to the centre), alien dictionary (adjacent-pair precedence + Kahn topological sort), is graph bipartite (BFS 2-colouring), evaluate division (weighted-ratio DFS)
 ├── heap/                 # kth largest, top-k, merge K lists, two-heap median, task scheduler, k closest points (bounded max-heap), last stone weight (negated max-heap smashing), kth smallest in a sorted matrix (row-merge min-heap), top k frequent words (bounded heap, reversed-string tie-break), find k pairs with smallest sums (row-merge min-heap)
@@ -241,7 +243,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–160 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–162 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 

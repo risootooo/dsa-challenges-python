@@ -2435,3 +2435,28 @@ def test_replace_words():
     assert mod.replace_words([], "nothing changes") == "nothing changes"
     assert mod.replace_words(["cat"], "") == ""
     assert mod.replace_words(["dog"], "cat bird") == "cat bird"
+
+
+def test_longest_valid_parentheses():
+    mod = load("stack/longest_valid_parentheses.py")
+    assert mod.longest_valid_parentheses("(()") == 2
+    assert mod.longest_valid_parentheses(")()())") == 4
+    assert mod.longest_valid_parentheses("()(())") == 6
+    assert mod.longest_valid_parentheses("()(()") == 2
+    # Edge cases: empty, single, no valid substring
+    assert mod.longest_valid_parentheses("") == 0
+    assert mod.longest_valid_parentheses("(") == 0
+    assert mod.longest_valid_parentheses(")))(((") == 0
+
+
+def test_rotate_list():
+    mod = load("linked_list/rotate_list.py")
+    assert mod.list_to_array(
+        mod.rotate_right(mod.build_list([1, 2, 3, 4, 5]), 2)) == [4, 5, 1, 2, 3]
+    assert mod.list_to_array(
+        mod.rotate_right(mod.build_list([0, 1, 2]), 4)) == [2, 0, 1]
+    # Edge cases: empty, single, k = 0, k a multiple of the length
+    assert mod.rotate_right(None, 3) is None
+    assert mod.list_to_array(mod.rotate_right(mod.build_list([1]), 99)) == [1]
+    assert mod.list_to_array(mod.rotate_right(mod.build_list([1, 2]), 0)) == [1, 2]
+    assert mod.list_to_array(mod.rotate_right(mod.build_list([1, 2, 3]), 6)) == [1, 2, 3]
