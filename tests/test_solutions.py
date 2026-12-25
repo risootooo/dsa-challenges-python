@@ -2460,3 +2460,32 @@ def test_rotate_list():
     assert mod.list_to_array(mod.rotate_right(mod.build_list([1]), 99)) == [1]
     assert mod.list_to_array(mod.rotate_right(mod.build_list([1, 2]), 0)) == [1, 2]
     assert mod.list_to_array(mod.rotate_right(mod.build_list([1, 2, 3]), 6)) == [1, 2, 3]
+
+
+def test_maximum_xor_of_two_numbers():
+    mod = load("tries/maximum_xor_of_two_numbers.py")
+    assert mod.find_maximum_xor([3, 10, 5, 25, 2, 8]) == 28
+    assert mod.find_maximum_xor(
+        [14, 70, 53, 83, 49, 91, 36, 80, 92, 51, 66, 70]) == 127
+    assert mod.find_maximum_xor([8, 10, 2]) == 10
+    # Edge cases: empty, single, identical pair, zeros
+    assert mod.find_maximum_xor([]) == 0
+    assert mod.find_maximum_xor([0]) == 0
+    assert mod.find_maximum_xor([5, 5]) == 0
+    assert mod.find_maximum_xor([0, 0, 0]) == 0
+
+
+def test_reorganize_string():
+    mod = load("heap/reorganize_string.py")
+    assert mod.reorganize_string("aab") == "aba"
+    # No-solution: one character outnumbers all others combined + 1
+    assert mod.reorganize_string("aaab") == ""
+    assert mod.reorganize_string("aa") == ""
+    # Edge cases: empty, single, already valid
+    assert mod.reorganize_string("") == ""
+    assert mod.reorganize_string("a") == "a"
+    assert mod.reorganize_string("ab") in ("ab", "ba")
+    # Larger case: same multiset, no equal neighbours
+    out = mod.reorganize_string("aabbccddeeff")
+    assert sorted(out) == list("aabbccddeeff")
+    assert all(out[i] != out[i + 1] for i in range(len(out) - 1))
