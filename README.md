@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-164%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-164-orange.svg)
+![Tests](https://img.shields.io/badge/tests-166%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-166-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **164 data structures and algorithms
+A practice and portfolio repository of **166 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 164
+complexity, plus a `__main__` self-check. A pytest suite covers all 166
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–164)
+## Problems — Advanced (31–166)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -215,6 +215,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 162 | Rotate List | Linked List | Medium | O(n) | O(1) extra |
 | 163 | Maximum XOR of Two Numbers in an Array | Tries | Medium | O(n·B) | O(n·B) |
 | 164 | Reorganize String | Heap | Medium | O(n log k) | O(k) |
+| 165 | Unique Paths II | Dynamic Programming | Medium | O(m·n) | O(n) |
+| 166 | Find the Duplicate Number | Two Pointers | Medium | O(n) | O(1) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -245,7 +247,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–164 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–166 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 

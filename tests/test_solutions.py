@@ -2489,3 +2489,34 @@ def test_reorganize_string():
     out = mod.reorganize_string("aabbccddeeff")
     assert sorted(out) == list("aabbccddeeff")
     assert all(out[i] != out[i + 1] for i in range(len(out) - 1))
+
+
+def test_unique_paths_ii():
+    mod = load("dynamic_programming/unique_paths_ii.py")
+    assert mod.unique_paths_with_obstacles(
+        [[0, 0, 0], [0, 1, 0], [0, 0, 0]]) == 2
+    assert mod.unique_paths_with_obstacles([[0, 1], [0, 0]]) == 1
+    # No-solution: a full obstacle row / blocked start or finish
+    assert mod.unique_paths_with_obstacles([[0, 0], [1, 1], [0, 0]]) == 0
+    assert mod.unique_paths_with_obstacles([[1, 0], [0, 0]]) == 0
+    assert mod.unique_paths_with_obstacles([[0, 0], [0, 1]]) == 0
+    # Edge cases: empty, single free cell, single obstacle, no obstacles
+    assert mod.unique_paths_with_obstacles([]) == 0
+    assert mod.unique_paths_with_obstacles([[0]]) == 1
+    assert mod.unique_paths_with_obstacles([[1]]) == 0
+    assert mod.unique_paths_with_obstacles(
+        [[0, 0, 0], [0, 0, 0], [0, 0, 0]]) == 6
+
+
+def test_find_the_duplicate_number():
+    mod = load("two_pointers/find_the_duplicate_number.py")
+    assert mod.find_duplicate([1, 3, 4, 2, 2]) == 2
+    assert mod.find_duplicate([3, 1, 3, 4, 2]) == 3
+    # Edge cases: smallest input, value repeated many times, dup at ends
+    assert mod.find_duplicate([1, 1]) == 1
+    assert mod.find_duplicate([2, 2, 2, 2, 2]) == 2
+    assert mod.find_duplicate([2, 5, 9, 6, 9, 3, 8, 9, 7, 1]) == 9
+    # Input array is left unmodified
+    nums = [1, 3, 4, 2, 2]
+    mod.find_duplicate(nums)
+    assert nums == [1, 3, 4, 2, 2]
