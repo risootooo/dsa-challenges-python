@@ -2520,3 +2520,33 @@ def test_find_the_duplicate_number():
     nums = [1, 3, 4, 2, 2]
     mod.find_duplicate(nums)
     assert nums == [1, 3, 4, 2, 2]
+
+
+def test_burst_balloons():
+    mod = load("advanced_dp/burst_balloons.py")
+    assert mod.max_coins([3, 1, 5, 8]) == 167
+    assert mod.max_coins([1, 5]) == 10
+    # Edge cases: empty, single, all ones, zeros earn nothing extra
+    assert mod.max_coins([]) == 0
+    assert mod.max_coins([5]) == 5
+    assert mod.max_coins([1, 1, 1]) == 3
+    assert mod.max_coins([0, 0]) == 0
+    assert mod.max_coins([2, 3, 4]) == 36
+
+
+def test_shortest_path_in_binary_matrix():
+    mod = load("graphs/shortest_path_in_binary_matrix.py")
+    assert mod.shortest_path_binary_matrix([[0, 1], [1, 0]]) == 2
+    assert mod.shortest_path_binary_matrix(
+        [[0, 0, 0], [1, 1, 0], [1, 1, 0]]) == 4
+    # No-solution: blocked start, blocked target, walled-off target
+    assert mod.shortest_path_binary_matrix([[1, 0], [0, 0]]) == -1
+    assert mod.shortest_path_binary_matrix([[0, 0], [0, 1]]) == -1
+    assert mod.shortest_path_binary_matrix(
+        [[0, 1, 1], [1, 1, 1], [1, 1, 0]]) == -1
+    # Edge cases: empty, single clear/blocked, open grid uses diagonals
+    assert mod.shortest_path_binary_matrix([]) == -1
+    assert mod.shortest_path_binary_matrix([[0]]) == 1
+    assert mod.shortest_path_binary_matrix([[1]]) == -1
+    assert mod.shortest_path_binary_matrix(
+        [[0, 0, 0], [0, 0, 0], [0, 0, 0]]) == 3
