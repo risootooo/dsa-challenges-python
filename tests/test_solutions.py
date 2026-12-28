@@ -2550,3 +2550,41 @@ def test_shortest_path_in_binary_matrix():
     assert mod.shortest_path_binary_matrix([[1]]) == -1
     assert mod.shortest_path_binary_matrix(
         [[0, 0, 0], [0, 0, 0], [0, 0, 0]]) == 3
+
+
+def test_maximum_frequency_stack():
+    mod = load("design/maximum_frequency_stack.py")
+    stack = mod.FreqStack()
+    for value in (5, 7, 5, 7, 4, 5):
+        stack.push(value)
+    assert [stack.pop() for _ in range(4)] == [5, 7, 5, 4]
+    assert [stack.pop(), stack.pop()] == [7, 5]
+    # Edge cases: single element, all distinct (pure LIFO), re-push
+    single = mod.FreqStack()
+    single.push(42)
+    assert single.pop() == 42
+    distinct = mod.FreqStack()
+    for value in (1, 2, 3):
+        distinct.push(value)
+    assert [distinct.pop() for _ in range(3)] == [3, 2, 1]
+    distinct.push(9)
+    distinct.push(9)
+    distinct.push(8)
+    assert [distinct.pop() for _ in range(3)] == [9, 8, 9]
+
+
+def test_open_the_lock():
+    mod = load("graphs/open_the_lock.py")
+    assert mod.open_lock(
+        ["0201", "0101", "0102", "1212", "2002"], "0202") == 6
+    assert mod.open_lock(["8888"], "0009") == 1
+    # No-solution: target boxed in by deadends, deadend start
+    assert mod.open_lock(
+        ["8887", "8889", "8878", "8898", "8788", "8988", "7888",
+         "9888"], "8888") == -1
+    assert mod.open_lock(["0000"], "1234") == -1
+    assert mod.open_lock(["0000"], "0000") == -1
+    # Edge cases: already at target, no deadends, wrap-around move
+    assert mod.open_lock([], "0000") == 0
+    assert mod.open_lock([], "0001") == 1
+    assert mod.open_lock([], "9999") == 4
