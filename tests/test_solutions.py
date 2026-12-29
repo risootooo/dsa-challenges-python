@@ -2588,3 +2588,45 @@ def test_open_the_lock():
     assert mod.open_lock([], "0000") == 0
     assert mod.open_lock([], "0001") == 1
     assert mod.open_lock([], "9999") == 4
+
+
+def test_snakes_and_ladders():
+    mod = load("graphs/snakes_and_ladders.py")
+    classic = [
+        [-1, -1, -1, -1, -1, -1],
+        [-1, -1, -1, -1, -1, -1],
+        [-1, -1, -1, -1, -1, -1],
+        [-1, 35, -1, -1, 13, -1],
+        [-1, -1, -1, -1, -1, -1],
+        [-1, 15, -1, -1, -1, -1],
+    ]
+    assert mod.snakes_and_ladders(classic) == 4
+    # Ladder straight to the target, and a snake forcing a detour
+    assert mod.snakes_and_ladders([[-1, -1, -1], [-1, -1, -1],
+                                   [-1, 9, -1]]) == 1
+    assert mod.snakes_and_ladders([[-1, -1], [-1, -1]]) == 1
+    # No-solution: every square reachable from 1 snakes back to 1
+    assert mod.snakes_and_ladders([[1, 1, 1], [1, 1, 1],
+                                   [-1, 1, 1]]) == -1
+    # Edge cases: empty board, single square already at the target
+    assert mod.snakes_and_ladders([]) == -1
+    assert mod.snakes_and_ladders([[-1]]) == 0
+
+
+def test_binary_tree_cameras():
+    mod = load("trees/binary_tree_cameras.py")
+    assert mod.min_camera_cover(mod.build_tree([0, 0, None, 0, 0])) == 1
+    assert mod.min_camera_cover(mod.build_tree(
+        [0, 0, None, 0, None, 0, None, None, 0])) == 2
+    # Edge cases: empty tree, single node, root with both children
+    assert mod.min_camera_cover(None) == 0
+    assert mod.min_camera_cover(mod.build_tree([0])) == 1
+    assert mod.min_camera_cover(mod.build_tree([0, 0, 0])) == 1
+    # Chains: 3 nodes need 1 camera, 4-5 nodes need 2
+    chain3 = mod.build_tree([0, 0, None, 0])
+    assert mod.min_camera_cover(chain3) == 1
+    chain5 = mod.build_tree([0, 0, None, 0, None, 0, None, 0])
+    assert mod.min_camera_cover(chain5) == 2
+    # Full tree of 7: cameras on both children of the root
+    assert mod.min_camera_cover(
+        mod.build_tree([0, 0, 0, 0, 0, 0, 0])) == 2
