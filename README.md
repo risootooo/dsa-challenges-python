@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-172%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-172-orange.svg)
+![Tests](https://img.shields.io/badge/tests-174%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-174-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **172 data structures and algorithms
+A practice and portfolio repository of **174 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 172
+complexity, plus a `__main__` self-check. A pytest suite covers all 174
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–172)
+## Problems — Advanced (31–174)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -223,6 +223,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 170 | Open the Lock | Graphs | Medium | O(10⁴) | O(10⁴) |
 | 171 | Snakes and Ladders | Graphs | Medium | O(n²) | O(n²) |
 | 172 | Binary Tree Cameras | Trees | Hard | O(n) | O(h) |
+| 173 | Find Eventual Safe States | Graphs | Medium | O(V+E) | O(V+E) |
+| 174 | Russian Doll Envelopes | Advanced DP | Hard | O(n log n) | O(n) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -253,7 +255,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–172 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–174 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 

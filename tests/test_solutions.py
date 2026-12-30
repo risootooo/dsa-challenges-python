@@ -2630,3 +2630,36 @@ def test_binary_tree_cameras():
     # Full tree of 7: cameras on both children of the root
     assert mod.min_camera_cover(
         mod.build_tree([0, 0, 0, 0, 0, 0, 0])) == 2
+
+
+def test_find_eventual_safe_states():
+    mod = load("graphs/find_eventual_safe_states.py")
+    assert mod.eventual_safe_nodes(
+        [[1, 2], [2, 3], [5], [0], [5], [], []]) == [2, 4, 5, 6]
+    assert mod.eventual_safe_nodes(
+        [[1, 2, 3, 4], [1, 2], [3, 4], [0, 4], []]) == [4]
+    # Edge cases: empty, single terminal, self-loop (no safe nodes)
+    assert mod.eventual_safe_nodes([]) == []
+    assert mod.eventual_safe_nodes([[]]) == [0]
+    assert mod.eventual_safe_nodes([[0]]) == []
+    # Pure cycle: nothing safe; chain into terminal: everything safe
+    assert mod.eventual_safe_nodes([[1], [2], [0]]) == []
+    assert mod.eventual_safe_nodes([[1], [2], []]) == [0, 1, 2]
+    # Node pointing into a cycle is unsafe even with a terminal branch
+    assert mod.eventual_safe_nodes([[1, 3], [2], [1], []]) == [3]
+
+
+def test_russian_doll_envelopes():
+    mod = load("advanced_dp/russian_doll_envelopes.py")
+    assert mod.max_envelopes([[5, 4], [6, 4], [6, 7], [2, 3]]) == 3
+    assert mod.max_envelopes([[1, 1], [1, 1], [1, 1]]) == 1
+    # Edge cases: empty, single, fully nestable chain
+    assert mod.max_envelopes([]) == 0
+    assert mod.max_envelopes([[3, 3]]) == 1
+    assert mod.max_envelopes([[1, 1], [2, 2], [3, 3], [4, 4]]) == 4
+    # Equal widths never nest, whatever the heights
+    assert mod.max_envelopes([[2, 1], [2, 2], [2, 3]]) == 1
+    assert mod.max_envelopes(
+        [[4, 5], [4, 6], [6, 7], [2, 3], [1, 1]]) == 4
+    # Wider-but-shorter cannot nest inside narrower-but-taller
+    assert mod.max_envelopes([[1, 10], [2, 9], [3, 8]]) == 1
