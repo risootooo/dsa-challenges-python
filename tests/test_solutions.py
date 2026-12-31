@@ -2663,3 +2663,34 @@ def test_russian_doll_envelopes():
         [[4, 5], [4, 6], [6, 7], [2, 3], [1, 1]]) == 4
     # Wider-but-shorter cannot nest inside narrower-but-taller
     assert mod.max_envelopes([[1, 10], [2, 9], [3, 8]]) == 1
+
+
+def test_minimum_path_sum():
+    mod = load("dynamic_programming/minimum_path_sum.py")
+    assert mod.min_path_sum([[1, 3, 1], [1, 5, 1], [4, 2, 1]]) == 7
+    assert mod.min_path_sum([[1, 2, 3], [4, 5, 6]]) == 12
+    # Edge cases: empty, single cell, single row, single column
+    assert mod.min_path_sum([]) == 0
+    assert mod.min_path_sum([[5]]) == 5
+    assert mod.min_path_sum([[1, 2, 3]]) == 6
+    assert mod.min_path_sum([[1], [2], [3]]) == 6
+    # The cheap route detours around the expensive centre
+    assert mod.min_path_sum([[1, 100, 1], [1, 100, 1], [1, 1, 1]]) == 5
+    # All zeros: any path sums to zero
+    assert mod.min_path_sum([[0, 0], [0, 0]]) == 0
+
+
+def test_path_with_minimum_effort():
+    mod = load("advanced_graphs/path_with_minimum_effort.py")
+    assert mod.minimum_effort_path([[1, 2, 2], [3, 8, 2], [5, 3, 5]]) == 2
+    assert mod.minimum_effort_path([[1, 2, 3], [3, 8, 4], [5, 3, 5]]) == 1
+    assert mod.minimum_effort_path(
+        [[1, 2, 1, 1, 1], [1, 2, 1, 2, 1], [1, 2, 1, 2, 1],
+         [1, 2, 1, 2, 1], [1, 1, 1, 2, 1]]) == 0
+    # Edge cases: empty, single cell, single row, single column
+    assert mod.minimum_effort_path([]) == 0
+    assert mod.minimum_effort_path([[7]]) == 0
+    assert mod.minimum_effort_path([[1, 10, 3]]) == 9
+    assert mod.minimum_effort_path([[1], [10], [3]]) == 9
+    # A flat detour beats one big climb even though it is longer
+    assert mod.minimum_effort_path([[1, 100], [1, 1]]) == 0
