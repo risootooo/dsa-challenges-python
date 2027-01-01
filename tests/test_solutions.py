@@ -2694,3 +2694,49 @@ def test_path_with_minimum_effort():
     assert mod.minimum_effort_path([[1], [10], [3]]) == 9
     # A flat detour beats one big climb even though it is longer
     assert mod.minimum_effort_path([[1, 100], [1, 1]]) == 0
+
+
+def test_design_twitter():
+    mod = load("design/design_twitter.py")
+    twitter = mod.Twitter()
+    twitter.post_tweet(1, 5)
+    assert twitter.get_news_feed(1) == [5]
+    twitter.follow(1, 2)
+    twitter.post_tweet(2, 6)
+    assert twitter.get_news_feed(1) == [6, 5]
+    twitter.unfollow(1, 2)
+    assert twitter.get_news_feed(1) == [5]
+    # Edge cases: unknown user, self-follow, duplicate follow
+    assert twitter.get_news_feed(99) == []
+    twitter.follow(1, 1)
+    twitter.follow(1, 2)
+    twitter.follow(1, 2)
+    assert twitter.get_news_feed(1) == [6, 5]
+    # Feed is capped at the 10 most recent, newest first
+    for tweet_id in range(100, 115):
+        twitter.post_tweet(3, tweet_id)
+    assert twitter.get_news_feed(3) == list(range(114, 104, -1))
+    # Interleaved authors merge by posting time, not by author
+    twitter.follow(1, 3)
+    twitter.post_tweet(1, 7)
+    assert twitter.get_news_feed(1)[:3] == [7, 114, 113]
+
+
+def test_regular_expression_matching():
+    mod = load("advanced_dp/regular_expression_matching.py")
+    assert mod.is_match("aa", "a") is False
+    assert mod.is_match("aa", "a*") is True
+    assert mod.is_match("ab", ".*") is True
+    assert mod.is_match("aab", "c*a*b") is True
+    assert mod.is_match("mississippi", "mis*is*p*.") is False
+    # Edge cases: empty string/pattern, dot needs a character
+    assert mod.is_match("", "") is True
+    assert mod.is_match("", "a*") is True
+    assert mod.is_match("", "a*b*c*") is True
+    assert mod.is_match("", ".") is False
+    assert mod.is_match("a", "") is False
+    assert mod.is_match("a", ".") is True
+    # Star must not let a wrong character through
+    assert mod.is_match("ab", "a*b") is True
+    assert mod.is_match("ba", "a*b") is False
+    assert mod.is_match("aaa", "a*a") is True

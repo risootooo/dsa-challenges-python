@@ -1,11 +1,11 @@
 # DSA Challenges — Python
 
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Tests](https://img.shields.io/badge/tests-176%20passing-brightgreen.svg)
-![Problems](https://img.shields.io/badge/problems-176-orange.svg)
+![Tests](https://img.shields.io/badge/tests-178%20passing-brightgreen.svg)
+![Problems](https://img.shields.io/badge/problems-178-orange.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey.svg)
 
-A practice and portfolio repository of **176 data structures and algorithms
+A practice and portfolio repository of **178 data structures and algorithms
 problems solved in clean, typed Python 3**, organised by topic — from
 foundations (arrays, hash maps, two pointers) through an **advanced tier**:
 system-design data structures (LRU cache), tries, weighted graph algorithms
@@ -14,7 +14,7 @@ and advanced dynamic programming.
 
 Each solution is a runnable module — not a platform snippet — with a
 docstring stating the problem, the approach, and its time/space
-complexity, plus a `__main__` self-check. A pytest suite covers all 176
+complexity, plus a `__main__` self-check. A pytest suite covers all 178
 solutions, and the companion docs distil the reusable patterns:
 
 - 📖 **[Pattern Playbook](docs/PATTERNS.md)** — templates for two pointers,
@@ -73,7 +73,7 @@ finance-tech roles.
 | 29 | Coin Change | Dynamic Programming | Medium | O(amount·coins) | O(amount) |
 | 30 | House Robber | Dynamic Programming | Medium | O(n) | O(1) |
 
-## Problems — Advanced (31–176)
+## Problems — Advanced (31–178)
 
 The advanced tier targets the patterns that separate screening rounds from
 final rounds: designing data structures under strict complexity budgets,
@@ -227,6 +227,8 @@ weighted graph algorithms, and DP where the state definition is the problem.
 | 174 | Russian Doll Envelopes | Advanced DP | Hard | O(n log n) | O(n) |
 | 175 | Minimum Path Sum | Dynamic Programming | Medium | O(m·n) | O(n) |
 | 176 | Path With Minimum Effort | Advanced Graphs | Medium | O(m·n log(m·n)) | O(m·n) |
+| 177 | Design Twitter | Design | Medium | O((10+f) log f) feed | O(tweets+follows) |
+| 178 | Regular Expression Matching | Advanced DP | Hard | O(\|s\|·\|p\|) | O(\|s\|·\|p\|) |
 
 Difficulty is the commonly used Easy / Medium / Hard grading for these
 well-known problem patterns.
@@ -257,7 +259,7 @@ dsa-challenges-python/
 │   ├── PATTERNS.md       # reusable pattern templates + when to use each
 │   └── COMPLEXITY.md     # Big-O cheat sheet for structures & algorithms here
 └── tests/
-    ├── test_solutions.py # pytest suite: problems 1–176 (foundations + later additions)
+    ├── test_solutions.py # pytest suite: problems 1–178 (foundations + later additions)
     └── test_advanced.py  # pytest suite: problems 31–50
 ```
 
