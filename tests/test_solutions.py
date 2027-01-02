@@ -2740,3 +2740,47 @@ def test_regular_expression_matching():
     assert mod.is_match("ab", "a*b") is True
     assert mod.is_match("ba", "a*b") is False
     assert mod.is_match("aaa", "a*a") is True
+
+
+def test_binary_tree_vertical_order_traversal():
+    mod = load("trees/binary_tree_vertical_order_traversal.py")
+    assert mod.vertical_order(mod.build_tree(
+        [3, 9, 20, None, None, 15, 7])) == [[9], [3, 15], [20], [7]]
+    assert mod.vertical_order(mod.build_tree(
+        [3, 9, 8, 4, 0, 1, 7])) == [[4], [9], [3, 0, 1], [8], [7]]
+    # Same row and column: left-to-right order is preserved
+    assert mod.vertical_order(mod.build_tree(
+        [1, 2, 3, 4, 5, 6, 7])) == [[4], [2], [1, 5, 6], [3], [7]]
+    # Edge cases: empty, single node, skewed chains
+    assert mod.vertical_order(None) == []
+    assert mod.vertical_order(mod.build_tree([1])) == [[1]]
+    assert mod.vertical_order(mod.build_tree([1, 2, None, 3])) == [[3], [2], [1]]
+    assert mod.vertical_order(mod.build_tree([1, None, 2, None, 3])) == [[1], [2], [3]]
+
+
+def test_trapping_rain_water_ii():
+    mod = load("heap/trapping_rain_water_ii.py")
+    assert mod.trap_rain_water([
+        [1, 4, 3, 1, 3, 2],
+        [3, 2, 1, 3, 2, 4],
+        [2, 3, 3, 2, 3, 1],
+    ]) == 4
+    assert mod.trap_rain_water([
+        [3, 3, 3, 3, 3],
+        [3, 2, 2, 2, 3],
+        [3, 2, 1, 2, 3],
+        [3, 2, 2, 2, 3],
+        [3, 3, 3, 3, 3],
+    ]) == 10
+    # Edge cases: empty, single cell, single row, flat, no basin
+    assert mod.trap_rain_water([]) == 0
+    assert mod.trap_rain_water([[5]]) == 0
+    assert mod.trap_rain_water([[3, 0, 3]]) == 0
+    assert mod.trap_rain_water([[2, 2, 2], [2, 2, 2], [2, 2, 2]]) == 0
+    assert mod.trap_rain_water([[1, 1, 1], [1, 0, 1], [1, 1, 1]]) == 1
+    # A low gap in the rim drains the basin to the gap's height
+    assert mod.trap_rain_water([
+        [3, 3, 1, 3, 3],
+        [3, 0, 0, 0, 3],
+        [3, 3, 3, 3, 3],
+    ]) == 3
